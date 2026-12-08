@@ -1,0 +1,16 @@
+model,parameter,values
+tree,criterion,"[""gini"", ""entropy""]"
+tree,max_depth,"[4, 6, 8, 10, 12, 16, null]"
+tree,min_samples_leaf,"[1, 5, 20, 50, 100]"
+tree,ccp_alpha,"[0.0, 0.0001, 0.0003, 0.001]"
+forest,max_depth,"[12, 20, null]"
+forest,max_features,"[""sqrt"", 0.2, 0.4]"
+forest,min_samples_leaf,"[1, 5, 10, 20]"
+adaboost,learning_rate,"[0.5, 1.0, 1.5, 2.0]"
+adaboost,n_estimators,"[50, 100, 200, 400, 800, 1600, 3200]"
+gboost,learning_rate,"[0.05, 0.1, 0.2, 0.5]"
+gboost,n_estimators,"[50, 100, 200, 400, 800, 1600]"
+tree,fixed,random_state=42; log_loss = entropy in scikit-learn
+forest,fixed,"n_estimators=200, bootstrap=True, random_state=42"
+adaboost,fixed,"DecisionTreeClassifier(max_depth=1) (stump), random_state=42"
+gboost,fixed,"max_depth=3, subsample=1.0, random_state=42"

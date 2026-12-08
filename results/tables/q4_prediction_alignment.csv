@@ -1,0 +1,9 @@
+check,passed
+oof raw_index == splits.json train order,True
+val raw_index == splits.json val order,True
+oof y_true == train labels,True
+val y_true == validation labels,True
+oof fold == cv_folds_train.json,True
+Q2 OOF raw_index/fold/y_true == Q4 OOF,True
+Q2 val raw_index/y_true == Q4 val,True
+no overlap train/val/test raw indices,True

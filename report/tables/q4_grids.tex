@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q4 search spaces (selection by mean CV macro-F1 at threshold 0.5). Source: \texttt{q4\_\allowbreak{}grids.csv}.}
+\label{tab:q4-grids}
+\begin{tabularx}{\linewidth}{ll>{\raggedright\arraybackslash}X}
+\toprule
+Model & Parameter & Values \\
+\midrule
+Decision Tree & criterion & ["gini", "entropy"] \\
+Decision Tree & max\_\allowbreak{}depth & [4, 6, 8, 10, 12, 16, null] \\
+Decision Tree & min\_\allowbreak{}samples\_\allowbreak{}leaf & [1, 5, 20, 50, 100] \\
+Decision Tree & ccp\_\allowbreak{}alpha & [0.0, 0.0001, 0.0003, 0.001] \\
+Random Forest & max\_\allowbreak{}depth & [12, 20, null] \\
+Random Forest & max\_\allowbreak{}features & ["sqrt", 0.2, 0.4] \\
+Random Forest & min\_\allowbreak{}samples\_\allowbreak{}leaf & [1, 5, 10, 20] \\
+AdaBoost & learning\_\allowbreak{}rate & [0.5, 1.0, 1.5, 2.0] \\
+AdaBoost & n\_\allowbreak{}estimators & [50, 100, 200, 400, 800, 1600, 3200] \\
+Gradient Boosting & learning\_\allowbreak{}rate & [0.05, 0.1, 0.2, 0.5] \\
+Gradient Boosting & n\_\allowbreak{}estimators & [50, 100, 200, 400, 800, 1600] \\
+Decision Tree & fixed & random\_\allowbreak{}state=42; log\_\allowbreak{}loss = entropy in scikit-learn \\
+Random Forest & fixed & n\_\allowbreak{}estimators=200, bootstrap=True, random\_\allowbreak{}state=42 \\
+AdaBoost & fixed & DecisionTreeClassifier(max\_\allowbreak{}depth=1) (stump), random\_\allowbreak{}state=42 \\
+Gradient Boosting & fixed & max\_\allowbreak{}depth=3, subsample=1.0, random\_\allowbreak{}state=42 \\
+\bottomrule
+\end{tabularx}
+\end{table}

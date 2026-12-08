@@ -1,0 +1,9 @@
+{
+  "source": "sklearn.datasets.fetch_california_housing (StatLib, 1990 U.S. census block groups)",
+  "n_rows": 20640,
+  "n_cols": 9,
+  "target": "MedHouseVal",
+  "target_unit": "100,000 USD",
+  "downloaded_utc": "2026-12-07T11:17:46+00:00",
+  "csv_sha256": "7192af0bf33e94141194cfd91958c62d66262dc40c07cc2e6fbe0b2d02b0e1b3"
+}

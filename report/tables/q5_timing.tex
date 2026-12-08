@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q5d single-core training time (refit of a clone on the training partition) and median validation inference time over 3 calls. Source: \texttt{q5\_\allowbreak{}timing.csv}.}
+\label{tab:q5-timing}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Training time (s) & Val. inference (s) & ms per 1k rows & n\_jobs \\
+\midrule
+Dummy (most frequent) & 0.119 & 0.026 & 2.68 & 1 \\
+Logistic Regression & 0.432 & 0.030 & 3.03 & 1 \\
+Naive Bayes & 0.184 & 0.070 & 7.13 & 1 \\
+k-NN & 0.104 & 1.445 & 147.89 & 1 \\
+Decision Tree & 0.448 & 0.030 & 3.03 & 1 \\
+Random Forest & 8.822 & 0.283 & 29.00 & 1 \\
+AdaBoost & 183.097 & 9.341 & 956.16 & 1 \\
+Gradient Boosting & 88.881 & 0.127 & 13.02 & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

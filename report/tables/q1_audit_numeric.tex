@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Numeric variables of the Adult dataset. Unique values and missing share on the full data; minimum, median, maximum, skewness, share of zeros and number of 1.5$\cdot$IQR outliers on the training partition. Source: \texttt{q1\_\allowbreak{}audit\_\allowbreak{}variables.csv}.}
+\label{tab:q1-audit-numeric}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcrrrrrrrr}
+\toprule
+Variable & Used & Unique & Miss.\% & Min & Median & Max & Skew & \% zero & IQR outliers \\
+\midrule
+age & yes & 74 & 0.00 & 17 & 37.0 & 90 & 0.540 & 0.00 & 120 \\
+fnlwgt & no & 28{,}523 & 0.00 & 12285 & 178246.5 & 1455435 & 1.317 & 0.00 & 878 \\
+education-num & yes & 16 & 0.00 & 1 & 10.0 & 16 & $-$0.297 & 0.00 & 1{,}063 \\
+capital-gain & yes & 123 & 0.00 & 0 & 0.0 & 99999 & 12.034 & 91.82 & 2{,}396 \\
+capital-loss & yes & 99 & 0.00 & 0 & 0.0 & 4356 & 4.509 & 95.24 & 1{,}395 \\
+hours-per-week & yes & 96 & 0.00 & 1 & 40.0 & 99 & 0.267 & 0.00 & 8{,}147 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,2 @@
+model,threshold,n_val,n_misclassified,fp,fn,fpr,fnr,n_errors_proba_within_0.1_of_threshold,n_errors_proba_beyond_0.4_of_threshold,fn_with_capital_gain_99999
+logreg,0.5,9769,1441,511,930,0.068756727664155,0.3979460847240051,425,122,0

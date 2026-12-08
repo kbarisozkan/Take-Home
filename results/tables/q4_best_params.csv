@@ -1,0 +1,5 @@
+model,label,best_params,cv_f1_macro_mean,cv_f1_macro_std,cv_accuracy_mean,cv_accuracy_std,n_candidates,tuning_wall_time_s,refit_time_s
+tree,Decision Tree,"{""ccp_alpha"": 0.0001, ""criterion"": ""gini"", ""max_depth"": null, ""min_samples_leaf"": 1}",0.7957147328493285,0.008328372140849097,0.8592341637002388,0.004850779970728291,280,234.4182950000004,
+forest,Random Forest,"{""max_depth"": null, ""max_features"": 0.2, ""min_samples_leaf"": 5}",0.7992455921593783,0.006784310212704362,0.8643870660052304,0.004042679425128633,36,769.1473898999993,
+adaboost,AdaBoost,"{""learning_rate"": 1.5, ""n_estimators"": 3200}",0.797532415428216,0.004133027541786892,0.8632268427908667,0.0020786860237336758,28,1837.1318011999992,194.73192969999945
+gboost,Gradient Boosting,"{""learning_rate"": 0.1, ""n_estimators"": 800}",0.8118610664883128,0.005751394765530146,0.871007323820965,0.003082595969919751,24,1288.6822169000006,93.96157540000058

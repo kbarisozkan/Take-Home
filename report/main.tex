@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\graphicspath{{../results/figures/}}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{position=top,skip=4pt}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.1}
+\renewcommand{\bibsection}{\subsection*{References}}
+
+% ---------------------------------------------------------------- student data
+\newcommand{\studentname}{Kamil Barış Özkan}
+\newcommand{\studentid}{280202018}
+\newcommand{\repourl}{\url{https://github.com/kbarisozkan/Take-Home}}
+
+% numbers and settings generated from the stored results (src/make_report_tables.py)
+\input{tables/numbers}
+
+% figure helper: \fig{width}{file}{caption}{label}
+\newcommand{\fig}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=#1\linewidth]{#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}}
+
+\begin{document}
+
+% ================================================================ cover
+\pagenumbering{Alph}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Large CENG 463 -- Introduction to Machine Learning\par}
+  \vspace{0.6cm}
+  {\LARGE\bfseries Take-Home Midterm Examination Report\par}
+  \vspace{2cm}
+  {\large Student: \studentname\par}
+  \vspace{0.3cm}
+  {\large Student ID: \studentid\par}
+  \vspace{1.2cm}
+  {\large Instructor: Prof.\ Dr.\ Aytu Onan\par}
+  \vspace{0.3cm}
+  {\large Fall 2026--27\par}
+  \vspace{1.5cm}
+  {\large Code repository: \repourl\par}
+  \vfill
+  {\small All numbers in the tables and in the descriptive text are generated from the stored result files by
+  \texttt{src/make\_report\_tables.py}; figures are the stored PNG files in \texttt{results/figures/}.\par}
+\end{titlepage}
+\pagenumbering{roman}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{3}
+
+% ================================================================ 1
+\section{Introduction, research questions, and datasets}
+\label{sec:intro}
+
+This report documents the experiments for Questions~1--5 of the take-home midterm. Questions~1, 2, 4 and~5 use
+one classification dataset with one fixed train/validation/test split; Question~3 uses a regression dataset with
+its own fixed split. All models are implemented with scikit-learn~\citep{pedregosa2011}.
+
+\subsection{Research questions}
+\input{interpretation/intro_research_questions}
+
+\subsection{Datasets}
+\textbf{Adult} (Questions~1, 2, 4, 5)~\citep{kohavi1996}: OpenML id \AdultOpenmlId, version \AdultVersion
+(\url{https://www.openml.org/d/1590}), downloaded \AdultDownloaded. The data contain \NTotal{} rows and
+\NRawFeatures{} raw features; \NModelFeatures{} features are used as model inputs (excluded: \ExcludedFeatures).
+The target is \texttt{class} with positive label $>$50K (\PosPctFull\% of all rows; majority/minority ratio
+\ImbalanceRatio).
+
+\textbf{California Housing} (Question~3)~\citep{pace1997}: \QThreeSource, downloaded \QThreeDownloaded. The data
+contain \QThreeTotal{} rows and \QThreeFeatures{} numeric features. The target is \texttt{MedHouseVal} in units of
+\QThreeUnit; MAE and RMSE are reported in the same unit.
+
+\input{tables/datasets}
+
+\FloatBarrier
+% ================================================================ 2
+\section{Data audit, preprocessing, and leakage controls}
+\label{sec:audit}
+
+\subsection{Adult dataset audit (Q1a)}
+Table~\ref{tab:q1-audit-summary} lists duplicates, the class distribution, special codes and inconsistent
+combinations on the full data and on the training partition. Tables~\ref{tab:q1-audit-numeric}
+and~\ref{tab:q1-audit-categorical} describe each variable and Table~\ref{tab:q1-audit-flags} lists the audit
+flags; statistics that depend on the data distribution are computed on the training partition.
+
+\input{tables/q1_audit_summary}
+\input{tables/q1_audit_numeric}
+\input{tables/q1_audit_categorical}
+\input{tables/q1_audit_flags}
+
+\FloatBarrier
+\subsection{Partitions and sampling comparison (Q1b)}
+The Adult data were split once, before any transformation, with a \AdultSplitMethod{} (seed \SplitSeed; created
+\AdultSplitCreated). The row indices are stored in \path{data/splits.json}. The partition sizes are
+\NTrain{} (train), \NVal{} (validation) and \NTest{} (test) (Table~\ref{tab:q1-split-sizes}). Stratified and
+ordinary random 60/20/20 splits were compared over \NComparisonSeeds{} seeds (\ComparisonSeedRange) on random
+subsamples of \ComparisonSizes{} rows and on the full data (Table~\ref{tab:q1-split-comparison},
+Figure~\ref{fig:q1-split}). Table~\ref{tab:q1-split-overlap} counts rows whose model-feature vector occurs in
+another partition.
+
+\input{tables/q1_split_sizes}
+\input{tables/q1_split_comparison}
+\fig{0.95}{q1_split_comparison.png}{Absolute deviation of the partition positive rate from the positive rate of
+the sampled data, stratified vs.\ ordinary random splits (\NComparisonSeeds{} seeds).}{fig:q1-split}
+\input{tables/q1_split_overlap}
+
+\FloatBarrier
+\subsection{Preprocessing pipeline (Q1c)}
+All transformations are steps of a scikit-learn \texttt{Pipeline} and are fitted on the training rows of the
+current fit only (the training partition, or the training folds inside cross-validation). Numeric columns are
+imputed with the median and, in the scaled variant, standardised; categorical columns are imputed with the
+constant \texttt{Missing} and one-hot encoded with \path{handle_unknown="ignore"}
+(Table~\ref{tab:q1-preprocessing}). The fitted pipeline produces \NOutputFeatures{} features, of which \NOneHot{}
+are one-hot columns (Table~\ref{tab:q1-preprocessing-summary}). Table~\ref{tab:q1-model-families} lists the
+variant used by each model family.
+
+\input{tables/q1_preprocessing_steps}
+\input{tables/q1_preprocessing_summary}
+\input{tables/q1_model_family_variants}
+
+\input{interpretation/q1_model_families}
+
+\FloatBarrier
+\subsection{Controlled leakage demonstration (Q1d)}
+Five procedures were evaluated with identical folds on the training partition (Table~\ref{tab:q1-leakage},
+Figure~\ref{fig:q1-leakage}): a valid pipeline with \texttt{SelectKBest} ($k=\KBest$) fitted inside each training
+fold (V1); the same pipeline with scaling, encoding and feature selection fitted on all CV rows before CV
+(A, INVALID); V1 with an in-fold target encoding of the key (\LeakKeyCols) (V2); V1 with the target mean of that key
+computed on all CV rows (B, INVALID); and V1 with a label proxy, the target with \ProxyFlipPct\% of labels flipped
+(C, INVALID). The INVALID procedures are used only for this demonstration.
+
+\input{tables/q1_leakage}
+\fig{0.95}{q1_leakage_cv.png}{Cross-validation scores of the valid procedures and the INVALID procedures
+(INVALID -- demonstration only).}{fig:q1-leakage}
+
+\input{interpretation/q1_split_leakage}
+
+\FloatBarrier
+\subsection{Experimental protocol (Q1e)}
+Figure~\ref{fig:q1-protocol} shows the protocol. The test partition can be read only through
+\path{get_test_partition(final_evaluation=True)} in \path{src/data.py}; \path{get_partition("test")}
+raises a \texttt{PermissionError}. The same mechanism is used for the California Housing test partition
+(\path{src/q3_data.py}).
+
+\fig{0.75}{q1_protocol_diagram.png}{Experimental protocol (partition sizes read from
+\texttt{data/splits.json}).}{fig:q1-protocol}
+
+\input{interpretation/q1_failure_modes}
+
+\FloatBarrier
+\subsection{California Housing audit (Q3a)}
+The California Housing data were split with a \QThreeSplitMethod{} (seed \SplitSeed): \QThreeTrain{} (train),
+\QThreeVal{} (validation) and \QThreeTest{} (test) rows (Table~\ref{tab:q3-split-sizes}).
+Tables~\ref{tab:q3-audit} and~\ref{tab:q3-vif} and Figures~\ref{fig:q3-target}--\ref{fig:q3-corr} summarise the
+audit; correlations, VIF and outlier statistics are computed on the training partition.
+
+\input{tables/q3_split_sizes}
+\input{tables/q3_audit_summary}
+\input{tables/q3_vif}
+\fig{0.85}{q3_target_distribution.png}{Distribution of \texttt{MedHouseVal} (training partition).}{fig:q3-target}
+\fig{0.95}{q3_feature_outliers.png}{Feature distributions and IQR outliers (training partition).}{fig:q3-outliers}
+\fig{0.6}{q3_correlation_heatmap.png}{Pearson correlation matrix (training partition).}{fig:q3-corr}
+
+\FloatBarrier
+% ================================================================ 3
+\section{Methods and experimental design (Questions 1--5)}
+\label{sec:methods}
+
+\subsection{Question 1}
+Dataset audit, split, preprocessing, leakage demonstration and protocol as described in
+Section~\ref{sec:audit}.
+
+\subsection{Question 2 -- classification}
+Models: majority-class Dummy, Logistic Regression (L2, \texttt{lbfgs}), Naive Bayes and k-Nearest Neighbours.
+Two Naive Bayes representations were compared inside the same search: GaussianNB on the scaled representation and
+BernoulliNB on one-hot encoded quantile bins of the numeric features (\texttt{KBinsDiscretizer} fitted inside the
+training folds) plus the one-hot categorical features. Hyperparameters were selected by grid search with the
+fixed folds (\CVMethod) and mean CV macro-F1 (Table~\ref{tab:q2-grids}); selection rule: \QTwoRule. Selected
+model: \QTwoSelected. The tuned pipelines were refit on the training partition and evaluated on the validation
+partition; out-of-fold (OOF) predictions on the training partition were stored for Questions~4 and~5.
+Imbalance interventions (Q2d): \path{class_weight="balanced"}, random oversampling of the minority class inside
+the training folds only, and a decision threshold chosen on the training OOF probabilities (grid \ThrMin--\ThrMax,
+step \ThrStep) and applied unchanged to the validation partition. Error analysis (Q2e): all \NMisclassified{}
+misclassified validation rows of the selected model and false positive/negative rates by group.
+
+\subsection{Question 3 -- regression}
+Models: Dummy (mean), OLS, Ridge and Lasso (all with \texttt{StandardScaler} inside the pipeline), a decision-tree
+regressor and a random-forest regressor. Cross-validation: \QThreeCVMethod{} on the training partition, identical
+for all models. Selection rule: \QThreeRule. Ridge and Lasso $\alpha$ were tuned by CV (Table~\ref{tab:q3-grids}).
+Complexity studies: polynomial degree \PolyDegrees{} with OLS and Ridge ($\alpha=\PolyRidgeAlpha$), tree depth
+\TreeDepths; learning curves with \NLearningSizes{} training sizes for \LearningCurveModels.
+
+\subsection{Question 4 -- trees and ensembles}
+Models: Decision Tree, Random Forest (\ForestTrees{} trees)~\citep{breiman2001}, AdaBoost with decision stumps
+\citep{freund1997} and Gradient Boosting with depth-\GBDepth{} trees~\citep{friedman2001}, all on the unscaled
+preprocessing variant, with the Q2 Logistic Regression as reference. Selection by mean CV macro-F1 on the fixed
+Q2 folds with the decision rule $P(>50K) \geq \Threshold$ (Table~\ref{tab:q4-grids}). The boosting grids were
+searched with one fit per learning rate and fold at the largest \path{n_estimators} and scored with
+\path{staged_predict_proba}. A selected value on a grid edge was extended unless it is a natural boundary or,
+for boosting \path{n_estimators}, the CV macro-F1 gain over the last quarter of stages is below \PlateauTol{}
+(Table~\ref{tab:q4-grid-edges}). Feature importance: impurity importance summed over the one-hot columns of each
+raw column and permutation importance of the raw columns on the validation partition (\PermRepeats{} repeats,
+random state \Seed), a joint permutation of three associated columns and Cram\'er's V on the training partition.
+
+\subsection{Question 5 -- robustness, statistical comparison and model selection}
+Candidates: the \NCandidates{} frozen models of Questions~2 and~4 (Dummy as reference only); no re-tuning and no
+refit; decision threshold \Threshold; at most \NJobsQFive{} parallel jobs.
+\begin{itemize}
+  \item Q5a: fold-level CV macro-F1 and accuracy from the stored OOF predictions on the fixed folds.
+  \item Q5b: validation partition. MCAR: each feature cell set to missing with probability \MCARRates{} (imputed by
+  the frozen pipelines). Gaussian noise on the numeric features with SD $k \cdot \mathrm{SD}_{\text{train}}$,
+  $k \in \{\NoiseScales\}$; \ClipCols{} clipped to their training range. Seeds \RobSeeds; each perturbed copy
+  is generated once and scored by all models.
+  \item Q5c: paired bootstrap~\citep{efron1993} of macro-F1 differences (sampling unit: \BootUnit; $B = \BootB$;
+  seed \BootSeed; 95\% percentile interval) on the validation (\NVal{} rows) and OOF (\NOOF{} rows) predictions.
+  \item Q5d: multi-criteria table with min--max normalised criteria and base weights (Table~\ref{tab:q5-weights});
+  sensitivity analysis with each weight $\times 0.5$ and $\times 1.5$ and renormalisation, \NDirichlet{}
+  Dirichlet(\DirichletAlpha) weight vectors and a performance-only scenario.
+  \item Q5e: selection rule, selected model, parameters and SHA-256 hashes frozen to a JSON file before the test
+  partition is read; single test evaluation of all frozen candidates (Section~\ref{sec:final}).
+\end{itemize}
+
+\FloatBarrier
+% ================================================================ 4
+\section{Validation scheme, tuning grids, random seeds, and computing environment}
+\label{sec:validation}
+
+\textbf{Validation scheme.} Hyperparameters are selected by cross-validation inside the training partition with
+fixed fold assignments (\path{data/cv_folds_train.json}: \CVMethod; \path{data/cv_folds_q3_train.json}:
+\QThreeCVMethod). The validation partition is used for reporting, robustness, bootstrap and error analysis. The
+test partitions are read once, by \path{src.q3_final_test} (Question~3) and \path{src.q5_final_test}
+(Question~5).
+
+\input{tables/q2_grids}
+\input{tables/q3_grids}
+\input{tables/q4_grids}
+\input{tables/q4_grid_edges}
+\input{tables/seeds}
+
+\FloatBarrier
+\textbf{Computing environment.} Contents of \path{results/environment.txt}; the full package list is in
+\path{requirements.txt}. Parallel jobs: \NJobsDev{} (Questions~2--4), at most \NJobsQFive{} (Question~5).
+Training times in Tables~\ref{tab:q4-comparison} and~\ref{tab:q5-timing} are single-core.
+
+\input{tables/environment}
+
+\FloatBarrier
+% ================================================================ 5
+\section{Results and interpretation}
+\label{sec:results}
+
+\subsection{Question 2 -- classification}
+\input{tables/q2_best_params}
+\input{tables/q2_nb_representation}
+\fig{1.0}{q2_tuning_curves.png}{Q2 tuning curves (mean CV macro-F1).}{fig:q2-tuning}
+\input{tables/q2_oof_metrics}
+\input{tables/q2_val_metrics}
+\input{tables/q2_val_per_class}
+\fig{1.0}{q2_val_confusion_matrices.png}{Q2 validation confusion matrices (threshold 0.5).}{fig:q2-cm}
+\fig{0.9}{q2_val_roc_pr.png}{Q2 validation ROC and precision--recall curves.}{fig:q2-rocpr}
+
+\input{interpretation/q2_metrics}
+
+\FloatBarrier
+\subsection{Question 3 -- regression}
+\input{tables/q3_best_params}
+\input{tables/q3_metrics}
+\input{tables/q3_complexity_polynomial}
+\input{tables/q3_complexity_tree_depth}
+\fig{1.0}{q3_complexity_curves.png}{Q3 complexity curves (training-fold, CV and validation RMSE).}{fig:q3-complexity}
+\fig{1.0}{q3_learning_curves.png}{Q3 learning curves.}{fig:q3-learning}
+
+\input{interpretation/q3_bias_variance}
+
+\input{tables/q3_coefficients}
+\input{tables/q3_correlated_pairs}
+\fig{0.9}{q3_regularization_cv.png}{Ridge and Lasso CV RMSE vs.\ $\alpha$.}{fig:q3-reg}
+\fig{1.0}{q3_coefficient_paths.png}{Ridge and Lasso coefficient paths.}{fig:q3-paths}
+\fig{0.9}{q3_correlated_pairs.png}{Correlated predictor pairs and their coefficients.}{fig:q3-pairs}
+
+\input{interpretation/q3_regularization}
+
+\FloatBarrier
+\subsection{Question 4 -- trees and ensembles}
+\input{tables/q4_best_params}
+
+\subsubsection*{Single decision tree (Q4b)}
+\input{tables/q4_tree_criterion}
+\fig{1.0}{q4_tree_criterion.png}{Gini vs.\ entropy: best CV macro-F1 per complexity setting.}{fig:q4-criterion}
+\input{tables/q4_tree_depth3_summary}
+\fig{1.0}{q4_tree_depth3.png}{Depth-3 decision tree (gini).}{fig:q4-tree3}
+\input{tables/q4_tree_depth3_leaves}
+
+\input{interpretation/q4_trees}
+
+\FloatBarrier
+\subsubsection*{Random Forest and boosting (Q4c, Q4d)}
+\input{tables/q4_forest_sweeps}
+\fig{1.0}{q4_forest_sweeps.png}{Random Forest sweeps: training, OOB and validation macro-F1.}{fig:q4-sweeps}
+\input{tables/q4_forest_tree_correlation}
+\fig{0.95}{q4_forest_tree_correlation.png}{Tree correlation and single-tree vs.\ ensemble validation macro-F1 by
+\texttt{max\_features}.}{fig:q4-corr}
+\fig{0.95}{q4_boosting_staged.png}{Boosting: training, CV and validation macro-F1 against the number of
+estimators for every learning rate of the grids (curves whose validation macro-F1 spans more than \OscRange{} over
+the last half of stages are drawn in separate panels).}{fig:q4-boosting}
+
+\input{interpretation/q4_ensembles}
+
+\FloatBarrier
+\subsubsection*{Comparison and feature importance (Q4e)}
+\input{tables/q4_model_comparison}
+\fig{1.0}{q4_model_comparison.png}{Q4e comparison of macro-F1, accuracy, training and inference time.}{fig:q4-comparison}
+\input{tables/q4_permutation_importance}
+\input{tables/q4_impurity_importance}
+\input{tables/q4_rank_agreement}
+\fig{1.0}{q4_feature_importance.png}{Impurity vs.\ validation permutation importance.}{fig:q4-importance}
+\input{tables/q4_grouped_permutation}
+\input{tables/q4_categorical_association}
+\input{tables/q4_prediction_checks}
+
+\input{interpretation/q4_importance}
+
+\FloatBarrier
+\subsection{Question 5a -- cross-validation comparison}
+\input{tables/q5_cv_summary}
+\fig{1.0}{q5_cv_boxplot.png}{Q5a fold-level CV macro-F1 and accuracy of the frozen candidates.}{fig:q5-cv}
+
+\FloatBarrier
+% ================================================================ 6
+\section{Error analysis, robustness, uncertainty, and limitations}
+\label{sec:errors}
+
+\subsection{Class imbalance (Q2d)}
+\input{tables/q2_imbalance}
+\input{tables/q2_thresholds}
+\fig{0.7}{q2_threshold_curves.png}{Training OOF macro-F1 against the decision threshold.}{fig:q2-thr}
+\fig{1.0}{q2_imbalance_classwise.png}{Class-wise error rates of the imbalance interventions.}{fig:q2-imb}
+
+\input{interpretation/q2_imbalance}
+
+\FloatBarrier
+\subsection{Misclassified validation examples (Q2e)}
+\input{tables/q2_error_summary}
+\input{tables/q2_misclassified_examples}
+\fig{0.62}{q2_error_rates_by_group.png}{False positive and false negative rates of the selected Q2 model by
+group (validation partition).}{fig:q2-groups}
+
+\input{interpretation/q2_error_analysis}
+
+\FloatBarrier
+\subsection{Regression residuals (Q3e)}
+\fig{0.8}{q3_pred_vs_actual_residuals.png}{Predicted vs.\ actual values and residuals vs.\ predictions
+(validation partition).}{fig:q3-resid}
+\input{tables/q3_top_residuals}
+\input{tables/q3_residuals_by_cap}
+\fig{1.0}{q3_residuals_by_decile.png}{Validation residuals by decile of the target (edges from the training
+target).}{fig:q3-deciles}
+
+\input{interpretation/q3_residuals}
+
+\FloatBarrier
+\subsection{Robustness (Q5b)}
+\input{tables/q5_robustness_mcar}
+\input{tables/q5_robustness_noise}
+\input{tables/q5_perturbation_check}
+\fig{1.0}{q5_robustness.png}{Validation macro-F1 (mean $\pm$ SD over \NRobSeeds{} seeds) against MCAR rate and
+noise severity.}{fig:q5-robustness}
+
+\input{interpretation/q5_cv_robustness}
+
+\FloatBarrier
+\subsection{Uncertainty of model differences (Q5c)}
+\input{tables/q5_bootstrap_ci}
+\fig{1.0}{q5_bootstrap_hist.png}{Bootstrap distributions of the macro-F1 differences ($B=\BootB$).}{fig:q5-boot}
+
+\input{interpretation/q5_bootstrap}
+
+\FloatBarrier
+\subsection{Limitations and threats to validity}
+\input{interpretation/limitations}
+
+\FloatBarrier
+% ================================================================ 7
+\section{Final model-selection rationale and test-set evaluation}
+\label{sec:final}
+
+\subsection{Multi-criteria selection (Q5d)}
+The criteria, base weights and ordinal scores are given in Tables~\ref{tab:q5-weights} and~\ref{tab:q5-rubric};
+times are from Table~\ref{tab:q5-timing}. With the base weights the rule selects \QFiveSelected{}
+(Table~\ref{tab:q5-normalized}). In the one-at-a-time sensitivity analysis the base winner is selected in
+\OATWins{} of \OATTotal{} scenarios; the performance-only scenario selects \PerfOnlyWinner{}
+(Table~\ref{tab:q5-sensitivity}). Over \NDirichlet{} Dirichlet weight vectors, \DirichletTopModel{} wins in
+\DirichletTopRate\% of the draws (Table~\ref{tab:q5-dirichlet}).
+
+\input{tables/q5_mcda_weights}
+\input{tables/q5_mcda_rubric}
+\input{tables/q5_timing}
+\input{tables/q5_mcda_raw}
+\input{tables/q5_mcda_normalized}
+\input{tables/q5_mcda_sensitivity}
+\input{tables/q5_mcda_dirichlet}
+\fig{1.0}{q5_mcda.png}{Q5d weighted scores and Dirichlet win rates.}{fig:q5-mcda}
+
+\input{interpretation/q5_selection_rationale}
+
+\FloatBarrier
+\subsection{Freezing, test lock and hash verification (Q5e)}
+Before the test partition was read, \path{src.q5_selection} wrote \path{results/models/q5_final_selection.json}
+(\QFiveFrozen) with the selection rule, weights, scores, the selected model, the parameters and SHA-256 hashes of
+the \NCandidates{} model files, and the SHA-256 hashes of \NHashedFiles{} data, split, prediction and Q5 input
+files (Table~\ref{tab:q5-hashes}). \path{src.q5_final_test} recomputes every hash and stops if one differs,
+reads the test partition through \path{get_test_partition(final_evaluation=True)}, evaluates all frozen
+candidates once (\QFiveTested) and writes \path{results/models/q5_test_evaluation_log.json}. It refuses to run
+again once this log or \path{results/tables/q5_test_metrics.csv} exists; \path{src.q5_selection} refuses
+to run and \path{src.q5_timing} does not re-measure after the test evaluation. Question~3 uses the same
+mechanism with \path{results/models/q3_final_config.json} (frozen \QThreeFrozen; test evaluated \QThreeTested;
+Table~\ref{tab:q3-hashes}).
+
+\input{tables/q5_freeze}
+
+\FloatBarrier
+\subsection{Question 5 test-set results}
+\input{tables/q5_test_metrics}
+\input{tables/q5_test_per_class}
+\input{tables/q5_test_confusion}
+\input{tables/q5_test_bootstrap}
+\fig{1.0}{q5_test_results.png}{Q5e test-set results of all frozen candidates (single evaluation).}{fig:q5-test}
+
+\FloatBarrier
+\subsection{Question 3 test-set results}
+Selection rule: \QThreeRule; selected model: \QThreeSelected; \QThreeNTest{} test rows.
+
+\input{tables/q3_test_metrics}
+
+\FloatBarrier
+% ================================================================ 8
+\section{LLM Usage Disclosure}
+\label{sec:llm}
+
+\input{tables/llm_usage_header}
+
+The complete record with \NLLMEntries{} entries (date, step, task, files and verification of every entry) is
+\path{LLM_USAGE_RECORD.md} in the root of the submission archive and of the repository (\repourl).
+Table~\ref{tab:llm} summarises it by part.
+
+\input{tables/llm_usage_summary}
+
+\FloatBarrier
+% ================================================================ 9
+\section{References and reproducibility appendix}
+\label{sec:repro}
+
+\subsection{Repository}
+Code repository: \repourl. The \path{README.md} file lists all commands, outputs and settings.
+
+\subsection{Setup}
+Python environment (Python and package versions in Section~\ref{sec:validation} and \path{requirements.txt}):
+\input{tables/setup_commands}
+
+\subsection{Reproduction commands}
+All commands are run from the project root (copied from \path{README.md}):
+\input{tables/reproduction_commands}
+
+\subsection{Configuration and hash references}
+\begin{itemize}
+  \item \path{src/config.py}: global seed, paths, column lists, excluded features.
+  \item \path{data/raw/adult_openml_v2_metadata.json}, \path{data/raw/california_housing_metadata.json}:
+  source, download time and SHA-256 of the raw CSV files.
+  \item \path{data/splits.json}, \path{data/splits_q3.json}: fixed partition indices, method, seed and the
+  SHA-256 of the raw CSV.
+  \item \path{data/cv_folds_train.json}, \path{data/cv_folds_q3_train.json}: fold id of every training row.
+  \item \path{results/models/q2_best_params.json}, \path{q2_selection.json}, \path{q2_thresholds.json},
+  \path{q4_best_params.json}: selected hyperparameters, selected Q2 model and Q2d thresholds.
+  \item \path{results/models/q3_final_config.json}, \path{q3_test_evaluation_log.json}: frozen Q3
+  configuration with hashes and the Q3 test log.
+  \item \path{results/models/q5_final_selection.json}, \path{q5_test_evaluation_log.json}: frozen Q5
+  selection with hashes and the Q5 test log.
+  \item \path{results/environment.txt}, \path{requirements.txt}: environment.
+\end{itemize}
+
+\input{tables/q5_hashes}
+\input{tables/q3_hashes}
+
+\FloatBarrier
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

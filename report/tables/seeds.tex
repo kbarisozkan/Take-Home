@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Random seeds.}
+\label{tab:seeds}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+Use & Recorded in & Seed / setting \\
+\midrule
+Global seed & \texttt{src/config.py} (SEED) & 42 \\
+Adult train/validation/test split & \texttt{data/splits.json} & 42 \\
+Adult CV folds & \texttt{data/cv\_\allowbreak{}folds\_\allowbreak{}train.json} & StratifiedKFold(n\_\allowbreak{}splits=5, shuffle=True, random\_\allowbreak{}state=42) \\
+California Housing split & \texttt{data/splits\_\allowbreak{}q3.json} & 42 \\
+California Housing CV folds & \texttt{data/cv\_\allowbreak{}folds\_\allowbreak{}q3\_\allowbreak{}train.json} & KFold(n\_\allowbreak{}splits=5, shuffle=True, random\_\allowbreak{}state=42) \\
+Q1b sampling comparison & \texttt{src/q1\_\allowbreak{}split.py} & 0--99 \\
+Model random\_state (DT, RF, AdaBoost, GB) & \texttt{q4\_\allowbreak{}grids.csv} & 42 \\
+Q4e permutation importance & \texttt{src/q4\_\allowbreak{}compare.py} & 42 \\
+Q5b perturbation seeds & \texttt{src/q5\_\allowbreak{}robustness.py} & 42, 43, 44, 45, 46 \\
+Q5c paired bootstrap & \texttt{q5\_\allowbreak{}bootstrap\_\allowbreak{}ci.csv} & 42 \\
+Q5d Dirichlet weight vectors & \texttt{q5\_\allowbreak{}mcda\_\allowbreak{}dirichlet\_\allowbreak{}winrates.csv} & 42 \\
+Q5e test bootstrap (selected model) & \texttt{q5\_\allowbreak{}test\_\allowbreak{}bootstrap\_\allowbreak{}ci\_\allowbreak{}selected.csv} & 42 \\
+\bottomrule
+\end{tabularx}
+\end{table}

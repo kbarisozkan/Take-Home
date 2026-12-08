@@ -1,0 +1,15 @@
+variable,kind,used_in_model,n_unique_full,n_missing_full,pct_missing_full,n_missing_train,pct_missing_train,train_min,train_median,train_max,train_skew,train_pct_zero,train_n_iqr_outliers,flags,train_n_levels,train_top_level,train_top_level_pct,train_n_levels_lt_1pct,train_n_levels_lt_10_rows
+age,numeric,True,74,0,0.0,0,0.0,17.0,37.0,90.0,0.54,0.0,120.0,max value 90 (possible top-code),,,,,
+fnlwgt,numeric,False,28523,0,0.0,0,0.0,12285.0,178246.5,1455435.0,1.317,0.0,878.0,sampling weight; excluded from model features,,,,,
+education-num,numeric,True,16,0,0.0,0,0.0,1.0,10.0,16.0,-0.297,0.0,1063.0,,,,,,
+capital-gain,numeric,True,123,0,0.0,0,0.0,0.0,0.0,99999.0,12.034,91.824,2396.0,99999 top-code; heavy zero inflation,,,,,
+capital-loss,numeric,True,99,0,0.0,0,0.0,0.0,0.0,4356.0,4.509,95.24,1395.0,heavy zero inflation,,,,,
+hours-per-week,numeric,True,96,0,0.0,0,0.0,1.0,40.0,99.0,0.267,0.0,8147.0,max value 99 (possible top-code),,,,,
+workclass,categorical,True,8,2799,5.731,1694,5.781,,,,,,,missing values (NaN; '?' in original UCI files),8.0,Private,69.24,2.0,1.0
+education,categorical,False,16,0,0.0,0,0.0,,,,,,,one-to-one with education-num; excluded from model features,16.0,HS-grad,32.542,2.0,0.0
+marital-status,categorical,True,7,0,0.0,0,0.0,,,,,,,,7.0,Married-civ-spouse,45.584,1.0,0.0
+occupation,categorical,True,14,2809,5.751,1700,5.801,,,,,,,missing values (NaN; '?' in original UCI files),14.0,Prof-specialty,12.78,2.0,1.0
+relationship,categorical,True,6,0,0.0,0,0.0,,,,,,,Husband/Wife levels encode sex,6.0,Husband,40.295,0.0,0.0
+race,categorical,True,5,0,0.0,0,0.0,,,,,,,,5.0,White,85.62,2.0,0.0
+sex,categorical,True,2,0,0.0,0,0.0,,,,,,,,2.0,Male,66.943,0.0,0.0
+native-country,categorical,True,41,857,1.755,493,1.682,,,,,,,missing values (NaN; '?' in original UCI files); dominant level + many rare levels,41.0,United-States,89.78,39.0,1.0

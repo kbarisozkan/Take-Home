@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Datasets, sizes and fixed partitions. Source: \texttt{adult\_\allowbreak{}openml\_\allowbreak{}v2\_\allowbreak{}metadata.json}, \texttt{california\_\allowbreak{}housing\_\allowbreak{}metadata.json}, \texttt{splits.json}, \texttt{splits\_\allowbreak{}q3.json}, \texttt{q1\_\allowbreak{}audit.csv}, \texttt{q3\_\allowbreak{}audit.csv}.}
+\label{tab:datasets}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X r>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.6cm}r}
+\toprule
+Dataset & Source & Rows & Features & Target & Train / val / test \\
+\midrule
+Adult (Q1, Q2, Q4, Q5) & OpenML id 1590, version 2 & 48{,}842 & 14 raw / 12 used & class (positive: >50K) & 29{,}304 / 9{,}769 / 9{,}769 \\
+California Housing (Q3) & scikit-learn fetch\_\allowbreak{}california\_\allowbreak{}housing & 20{,}640 & 8 & MedHouseVal (100,000 USD) & 12{,}384 / 4{,}128 / 4{,}128 \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q3 single test-set evaluation of all frozen models (MAE and RMSE in \QThreeUnit). Source: \texttt{q3\_\allowbreak{}test\_\allowbreak{}metrics.csv}.}
+\label{tab:q3-test}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xrrrrc}
+\toprule
+Model & Frozen parameters & CV RMSE (freeze) & Test MAE & Test RMSE & Test $R^2$ & Selected \\
+\midrule
+Dummy (mean) & -- & 1.1544 & 0.9090 & 1.1488 & $-$0.0000 & no \\
+OLS & -- & 0.7196 & 0.5351 & 0.7474 & 0.5767 & no \\
+Ridge & alpha=3.1622776601683795 & 0.7196 & 0.5351 & 0.7473 & 0.5768 & no \\
+Lasso & alpha=0.001 & 0.7196 & 0.5353 & 0.7466 & 0.5776 & no \\
+Decision Tree & max\_\allowbreak{}depth=15, min\_\allowbreak{}samples\_\allowbreak{}leaf=10 & 0.6057 & 0.3999 & 0.6033 & 0.7242 & no \\
+Random Forest & max\_\allowbreak{}depth=None, max\_\allowbreak{}features=0.33, min\_\allowbreak{}samples\_\allowbreak{}leaf=1 & 0.5025 & 0.3426 & 0.5068 & 0.8053 & yes \\
+\bottomrule
+\end{tabularx}
+\end{table}

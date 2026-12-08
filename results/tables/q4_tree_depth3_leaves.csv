@@ -1,0 +1,9 @@
+leaf_id,rule,n_train,n_train_le50K,n_train_gt50K,train_share_gt50K,predicted_class_at_0.5,n_val,val_share_gt50K,val_accuracy_in_leaf
+3,marital-status != Married-civ-spouse AND capital-gain <= 7056 AND education-num <= 12.5,12577,12278,299,0.023773554901804883,<=50K,4149,0.021691973969631236,0.9783080260303688
+10,marital-status == Married-civ-spouse AND education-num <= 11.5 AND capital-gain <= 5096,8500,6010,2490,0.29294117647058826,<=50K,2876,0.29172461752433937,0.7082753824756607
+13,marital-status == Married-civ-spouse AND education-num > 11.5 AND capital-gain <= 5096,3812,1341,2471,0.6482161594963274,>50K,1248,0.6466346153846154,0.6466346153846154
+4,marital-status != Married-civ-spouse AND capital-gain <= 7056 AND education-num > 12.5,3101,2641,460,0.14833924540470816,<=50K,1042,0.14779270633397312,0.8522072936660269
+14,marital-status == Married-civ-spouse AND education-num > 11.5 AND capital-gain > 5096,631,3,628,0.9952456418383518,>50K,213,1.0,1.0
+11,marital-status == Married-civ-spouse AND education-num <= 11.5 AND capital-gain > 5096,415,8,407,0.980722891566265,>50K,147,0.9795918367346939,0.9795918367346939
+7,marital-status != Married-civ-spouse AND capital-gain > 7056 AND age > 20.5,263,7,256,0.973384030418251,>50K,93,0.967741935483871,0.967741935483871
+6,marital-status != Married-civ-spouse AND capital-gain > 7056 AND age <= 20.5,5,4,1,0.2,<=50K,1,0.0,1.0

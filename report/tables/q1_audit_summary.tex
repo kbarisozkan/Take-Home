@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Adult dataset audit: duplicates, class distribution, special codes and inconsistencies. Source: \texttt{q1\_\allowbreak{}audit.csv}.}
+\label{tab:q1-audit-summary}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrr}
+\toprule
+Item & Full data & Training partition \\
+\midrule
+Rows & 48{,}842 & 29{,}304 \\
+Duplicate rows (all columns incl. target) & 52 & 19 \\
+Duplicate rows (14 raw features) & 57 & 20 \\
+Duplicate rows (model features) & 7{,}403 & 3{,}339 \\
+Duplicate rows (model features + target) & 6{,}374 & 2{,}811 \\
+Class $\leq$50K: count & 37{,}155 & 22{,}292 \\
+Class $\leq$50K: \% & 76.072 & 76.072 \\
+Class $>$50K: count & 11{,}687 & 7{,}012 \\
+Class $>$50K: \% & 23.928 & 23.928 \\
+Imbalance ratio (majority/minority) & 3.179 & 3.179 \\
+Rows with any missing value & 3{,}620 & 2{,}166 \\
+capital-gain $=$ 99999 (rows) & 244 & 141 \\
+capital-gain: next largest value & 41{,}310 & 41{,}310 \\
+age $=$ 90 (rows) & 55 & 37 \\
+hours-per-week $=$ 99 (rows) & 137 & 87 \\
+capital-gain and capital-loss both non-zero & 0 & 0 \\
+relationship $=$ Husband and sex $=$ Female & 1 & 1 \\
+relationship $=$ Wife and sex $=$ Male & 3 & 2 \\
+education $\leftrightarrow$ education-num one-to-one & True & True \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

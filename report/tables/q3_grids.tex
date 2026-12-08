@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q3 search spaces (selection by mean CV RMSE). Source: \texttt{q3\_\allowbreak{}grids.csv}.}
+\label{tab:q3-grids}
+\begin{tabularx}{\linewidth}{ll>{\raggedright\arraybackslash}X}
+\toprule
+Model & Parameter & Values \\
+\midrule
+Dummy (mean) & strategy & mean (fixed) \\
+OLS & pipeline & StandardScaler -> LinearRegression (no hyperparameters) \\
+Ridge & alpha & [0.001, 0.001778, 0.003162, 0.005623, 0.01, 0.01778, 0.03162, 0.05623, 0.1, 0.1778, 0.3162, 0.5623, 1.0, 1.778, 3.162, 5.623, 10.0, 17.78, 31.62, 56.23, 100.0, 177.8, 316.2, 562.3, 1000.0, 1778.0, 3162.0, 5623.0, 10000.0, 17780.0, 31620.0, 56230.0, 100000.0] \\
+Ridge & pipeline & StandardScaler -> Ridge \\
+Lasso & alpha & [1e-05, 1.585e-05, 2.512e-05, 3.981e-05, 6.31e-05, 0.0001, 0.0001585, 0.0002512, 0.0003981, 0.000631, 0.001, 0.001585, 0.002512, 0.003981, 0.00631, 0.01, 0.01585, 0.02512, 0.03981, 0.0631, 0.1, 0.1585, 0.2512, 0.3981, 0.631, 1.0, 1.585, 2.512, 3.981, 6.31, 10.0] \\
+Lasso & pipeline & StandardScaler -> Lasso(max\_\allowbreak{}iter=100000, tol=1e-6) \\
+Decision Tree & max\_\allowbreak{}depth & [4, 6, 8, 10, 12, 15, 20, null] \\
+Decision Tree & min\_\allowbreak{}samples\_\allowbreak{}leaf & [1, 5, 10, 20, 50, 100] \\
+Decision Tree & fixed & random\_\allowbreak{}state=42, criterion=squared\_\allowbreak{}error, no scaling \\
+Random Forest & max\_\allowbreak{}depth & [10, 20, null] \\
+Random Forest & max\_\allowbreak{}features & [0.2, 0.33, 0.5, 1.0] \\
+Random Forest & min\_\allowbreak{}samples\_\allowbreak{}leaf & [1, 3, 10] \\
+Random Forest & fixed & n\_\allowbreak{}estimators=200, random\_\allowbreak{}state=42, no scaling \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Naive Bayes representation comparison (best configuration per representation). Source: \texttt{q2\_\allowbreak{}nb\_\allowbreak{}representation.csv}.}
+\label{tab:q2-nb}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrc}
+\toprule
+Representation & Best parameters & CV macro-F1 & CV ROC-AUC & Selected \\
+\midrule
+bernoulli & alpha=0.1, n\_\allowbreak{}bins=30 & 0.7465 $\pm$ 0.0045 & 0.8919 & yes \\
+gaussian & var\_\allowbreak{}smoothing=0.1 & 0.7445 $\pm$ 0.0064 & 0.8867 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

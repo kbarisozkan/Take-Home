@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q2d class-imbalance interventions on training OOF and validation predictions (FNR = error rate of the $>$50K class, FPR = error rate of the $\leq$50K class). Source: \texttt{q2\_\allowbreak{}imbalance\_\allowbreak{}summary.csv}.}
+\label{tab:q2-imbalance}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.2cm}lrrrrrrr}
+\toprule
+Model & Variant & Split & Thr. & Accuracy & Macro-F1 & Bal. acc. & FPR & FNR & Pred. pos. \\
+\midrule
+Logistic Regression & baseline (t=0.5) & OOF & 0.50 & 0.8509 & 0.7815 & 0.7651 & 0.0704 & 0.3995 & 0.1972 \\
+ & baseline (t=0.5) & val & 0.50 & 0.8525 & 0.7835 & 0.7666 & 0.0688 & 0.3979 & 0.1963 \\
+ & class\_\allowbreak{}weight=balanced (t=0.5) & OOF & 0.50 & 0.8087 & 0.7717 & 0.8222 & 0.2037 & 0.1519 & 0.3579 \\
+ & class\_\allowbreak{}weight=balanced (t=0.5) & val & 0.50 & 0.8106 & 0.7735 & 0.8235 & 0.2012 & 0.1519 & 0.3559 \\
+ & random oversampling, train folds only (t=0.5) & OOF & 0.50 & 0.8086 & 0.7714 & 0.8217 & 0.2035 & 0.1532 & 0.3574 \\
+ & random oversampling, train folds only (t=0.5) & val & 0.50 & 0.8090 & 0.7716 & 0.8214 & 0.2024 & 0.1549 & 0.3561 \\
+ & OOF-tuned threshold & OOF & 0.35 & 0.8393 & 0.7897 & 0.8049 & 0.1290 & 0.2613 & 0.2749 \\
+ & OOF-tuned threshold & val & 0.35 & 0.8402 & 0.7915 & 0.8079 & 0.1301 & 0.2542 & 0.2774 \\
+\midrule
+Naive Bayes & baseline (t=0.5) & OOF & 0.50 & 0.7858 & 0.7465 & 0.7973 & 0.2248 & 0.1807 & 0.3670 \\
+ & baseline (t=0.5) & val & 0.50 & 0.7896 & 0.7510 & 0.8023 & 0.2220 & 0.1733 & 0.3667 \\
+ & random oversampling, train folds only (t=0.5) & OOF & 0.50 & 0.7648 & 0.7314 & 0.7977 & 0.2654 & 0.1392 & 0.4079 \\
+ & random oversampling, train folds only (t=0.5) & val & 0.50 & 0.7683 & 0.7357 & 0.8038 & 0.2641 & 0.1284 & 0.4095 \\
+ & OOF-tuned threshold & OOF & 0.88 & 0.8302 & 0.7717 & 0.7776 & 0.1215 & 0.3233 & 0.2543 \\
+ & OOF-tuned threshold & val & 0.88 & 0.8319 & 0.7738 & 0.7797 & 0.1202 & 0.3205 & 0.2540 \\
+\midrule
+k-NN & baseline (t=0.5) & OOF & 0.50 & 0.8460 & 0.7763 & 0.7622 & 0.0771 & 0.3986 & 0.2025 \\
+ & baseline (t=0.5) & val & 0.50 & 0.8488 & 0.7804 & 0.7661 & 0.0753 & 0.3924 & 0.2027 \\
+ & random oversampling, train folds only (t=0.5) & OOF & 0.50 & 0.7953 & 0.7581 & 0.8115 & 0.2196 & 0.1573 & 0.3687 \\
+ & random oversampling, train folds only (t=0.5) & val & 0.50 & 0.8011 & 0.7640 & 0.8163 & 0.2129 & 0.1545 & 0.3642 \\
+ & OOF-tuned threshold & OOF & 0.38 & 0.8346 & 0.7836 & 0.7986 & 0.1324 & 0.2704 & 0.2753 \\
+ & OOF-tuned threshold & val & 0.38 & 0.8388 & 0.7889 & 0.8038 & 0.1292 & 0.2632 & 0.2745 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

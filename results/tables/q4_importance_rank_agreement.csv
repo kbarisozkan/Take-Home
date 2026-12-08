@@ -1,0 +1,5 @@
+model,spearman_rho_impurity_vs_permutation,p_value,top3_impurity,top3_permutation
+tree,0.9720279720279721,1.2868115751495027e-07,marital-status;education-num;capital-gain,marital-status;capital-gain;education-num
+forest,0.9860139860139862,4.1168959116543235e-09,marital-status;capital-gain;education-num,marital-status;capital-gain;education-num
+adaboost,0.7132867132867133,0.009201779777634764,capital-gain;capital-loss;marital-status,marital-status;capital-gain;education-num
+gboost,0.9160839160839163,2.8428045348547132e-05,marital-status;capital-gain;education-num,marital-status;capital-gain;education-num

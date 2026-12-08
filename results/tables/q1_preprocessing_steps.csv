@@ -1,0 +1,5 @@
+column_group,columns,variant,steps,parameters_learned_from
+numeric,age;education-num;capital-gain;capital-loss;hours-per-week,scaled,SimpleImputer(median) -> StandardScaler,training rows of the current fit
+numeric,age;education-num;capital-gain;capital-loss;hours-per-week,unscaled,SimpleImputer(median),training rows of the current fit
+categorical,workclass;marital-status;occupation;relationship;race;sex;native-country,scaled and unscaled,SimpleImputer(constant='Missing') -> OneHotEncoder(handle_unknown='ignore'),training rows of the current fit
+dropped,fnlwgt;education,all,not used as model input,-

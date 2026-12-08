@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q5b validation macro-F1 (mean $\pm$ SD over 5 seeds) under MCAR: share of feature cells set to missing. Source: \texttt{q5\_\allowbreak{}robustness\_\allowbreak{}summary.csv}, \texttt{q5\_\allowbreak{}robustness\_\allowbreak{}mcar\_\allowbreak{}mean.csv}.}
+\label{tab:q5-mcar}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & 0 & 0.1 & 0.2 & 0.3 & 0.5 & Mean (0--0.5) \\
+\midrule
+AdaBoost & 0.8055 $\pm$ 0.0000 & 0.7747 $\pm$ 0.0021 & 0.7427 $\pm$ 0.0033 & 0.7026 $\pm$ 0.0015 & 0.6142 $\pm$ 0.0034 & 0.7279 \\
+Dummy (most frequent) & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 & 0.4321 \\
+Random Forest & 0.8046 $\pm$ 0.0000 & 0.7721 $\pm$ 0.0017 & 0.7311 $\pm$ 0.0038 & 0.6858 $\pm$ 0.0050 & 0.5866 $\pm$ 0.0045 & 0.7160 \\
+Gradient Boosting & 0.8211 $\pm$ 0.0000 & 0.7874 $\pm$ 0.0020 & 0.7454 $\pm$ 0.0042 & 0.7021 $\pm$ 0.0030 & 0.6016 $\pm$ 0.0071 & 0.7315 \\
+k-NN & 0.7804 $\pm$ 0.0000 & 0.7670 $\pm$ 0.0018 & 0.7509 $\pm$ 0.0033 & 0.7274 $\pm$ 0.0039 & 0.6455 $\pm$ 0.0016 & 0.7342 \\
+Logistic Regression & 0.7835 $\pm$ 0.0000 & 0.7532 $\pm$ 0.0010 & 0.7201 $\pm$ 0.0050 & 0.6857 $\pm$ 0.0040 & 0.6030 $\pm$ 0.0075 & 0.7091 \\
+Naive Bayes & 0.7510 $\pm$ 0.0000 & 0.7521 $\pm$ 0.0024 & 0.7495 $\pm$ 0.0025 & 0.7319 $\pm$ 0.0036 & 0.6481 $\pm$ 0.0079 & 0.7265 \\
+Decision Tree & 0.7999 $\pm$ 0.0000 & 0.7766 $\pm$ 0.0016 & 0.7486 $\pm$ 0.0016 & 0.7163 $\pm$ 0.0039 & 0.6517 $\pm$ 0.0077 & 0.7386 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

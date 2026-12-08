@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{The 10 largest absolute validation residuals of the selected Q3 model (Random Forest; $y$ in \QThreeUnit). Source: \texttt{q3\_\allowbreak{}top\_\allowbreak{}residuals\_\allowbreak{}val.csv}.}
+\label{tab:q3-top-residuals}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rrrrrrrrrrrrc}
+\toprule
+Rank & Val. row & $y$ & $\hat y$ & $y-\hat y$ & MedInc & HouseAge & AveRooms & AveOccup & Pop. & Lat. & Long. & At cap \\
+\midrule
+1 & 3{,}342 & 5.000 & 1.572 & 3.428 & 0.703 & 19 & 2.43 & 2.83 & 1{,}799 & 35.30 & $-$120.67 & yes \\
+2 & 2{,}781 & 5.000 & 1.821 & 3.179 & 3.062 & 34 & 3.21 & 2.79 & 39 & 34.08 & $-$117.08 & yes \\
+3 & 3{,}084 & 5.000 & 1.822 & 3.178 & 2.318 & 24 & 5.57 & 2.21 & 812 & 33.17 & $-$117.36 & yes \\
+4 & 953 & 5.000 & 2.055 & 2.945 & 2.354 & 26 & 2.83 & 3.97 & 2{,}543 & 34.05 & $-$118.31 & yes \\
+5 & 2{,}937 & 4.889 & 2.217 & 2.672 & 2.319 & 34 & 5.18 & 1.92 & 780 & 32.85 & $-$117.27 & no \\
+6 & 3{,}727 & 4.200 & 1.543 & 2.657 & 2.172 & 17 & 28.60 & 2.58 & 142 & 36.86 & $-$121.82 & no \\
+7 & 3{,}429 & 5.000 & 2.450 & 2.550 & 2.583 & 19 & 3.16 & 1.87 & 191 & 37.49 & $-$122.24 & yes \\
+8 & 3{,}189 & 4.500 & 1.954 & 2.546 & 1.489 & 52 & 4.86 & 2.43 & 124 & 37.76 & $-$122.38 & no \\
+9 & 905 & 5.000 & 2.477 & 2.523 & 2.367 & 20 & 2.74 & 2.45 & 2{,}919 & 34.07 & $-$118.31 & yes \\
+10 & 889 & 0.675 & 3.066 & $-$2.391 & 7.575 & 52 & 3.14 & 7.86 & 55 & 34.02 & $-$118.21 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

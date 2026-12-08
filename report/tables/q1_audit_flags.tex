@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Variables flagged in the Adult audit. Source: \texttt{q1\_\allowbreak{}audit\_\allowbreak{}variables.csv}.}
+\label{tab:q1-audit-flags}
+\begin{tabularx}{\linewidth}{ll>{\raggedright\arraybackslash}X}
+\toprule
+Variable & Kind & Audit flag \\
+\midrule
+age & numeric & max value 90 (possible top-code) \\
+fnlwgt & numeric & sampling weight; excluded from model features \\
+capital-gain & numeric & 99999 top-code; heavy zero inflation \\
+capital-loss & numeric & heavy zero inflation \\
+hours-per-week & numeric & max value 99 (possible top-code) \\
+workclass & categorical & missing values (NaN; '?' in original UCI files) \\
+education & categorical & one-to-one with education-num; excluded from model features \\
+occupation & categorical & missing values (NaN; '?' in original UCI files) \\
+relationship & categorical & Husband/Wife levels encode sex \\
+native-country & categorical & missing values (NaN; '?' in original UCI files); dominant level + many rare levels \\
+\bottomrule
+\end{tabularx}
+\end{table}

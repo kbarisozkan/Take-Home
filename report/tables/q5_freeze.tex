@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q5e frozen selection and test log. Source: \texttt{q5\_\allowbreak{}final\_\allowbreak{}selection.json}, \texttt{q5\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}log.json}.}
+\label{tab:q5-freeze}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}
+\toprule
+Item & Value \\
+\midrule
+Frozen (UTC) & 2026-12-07 15:51:23 UTC \\
+Seed & 42 \\
+Decision threshold & $P(>50K) \geq 0.5$ \\
+Selection rule & highest weighted score with the base weights in the multi-criteria table (criteria min-max normalised over the 7 candidates, time criteria on log10 scale and inverted); ties broken by the higher CV macro-F1; decision threshold P(>50K) >= 0.5; Dummy is a reference only \\
+Weights & CV macro-F1 0.35, MCAR mean macro-F1 (rates 0--0.5) 0.2, Interpretability (1--5) 0.15, Training time (log10 s, inverted) 0.1, Inference time (log10 s, inverted) 0.1, Implementation simplicity (1--5) 0.1 \\
+Selected model & Decision Tree \\
+Note & models are used exactly as frozen (trained on the training partition); the test set is evaluated once by src.q5\_\allowbreak{}final\_\allowbreak{}test; nothing is changed after the test \\
+Test evaluated (UTC) & 2026-12-07 15:53:42 UTC \\
+Test rows & 9{,}769 \\
+SHA-256 of the freeze file at test time & \texttt{\scriptsize 81e08370503a5f4ba65156769d6c0eecf4f6e90b488d8648f276e55c0c759509} \\
+Test log note & single evaluation of frozen models; nothing re-tuned, re-selected or changed after this step \\
+\bottomrule
+\end{tabularx}
+\end{table}

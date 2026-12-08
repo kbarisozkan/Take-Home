@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Validation permutation importance (mean $\pm$ SD of the macro-F1 drop over repeats, raw columns). Source: \texttt{q4\_\allowbreak{}feature\_\allowbreak{}importance.csv}.}
+\label{tab:q4-perm}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Feature & Logistic Regression & Decision Tree & Random Forest & AdaBoost & Gradient Boosting \\
+\midrule
+age & 0.0108 $\pm$ 0.0031 & 0.0306 $\pm$ 0.0042 & 0.0328 $\pm$ 0.0040 & 0.0362 $\pm$ 0.0045 & 0.0388 $\pm$ 0.0030 \\
+education-num & 0.0596 $\pm$ 0.0026 & 0.0577 $\pm$ 0.0016 & 0.0459 $\pm$ 0.0039 & 0.0428 $\pm$ 0.0033 & 0.0487 $\pm$ 0.0023 \\
+capital-gain & 0.0463 $\pm$ 0.0018 & 0.0588 $\pm$ 0.0015 & 0.0637 $\pm$ 0.0019 & 0.0651 $\pm$ 0.0026 & 0.0742 $\pm$ 0.0022 \\
+capital-loss & 0.0079 $\pm$ 0.0011 & 0.0217 $\pm$ 0.0011 & 0.0157 $\pm$ 0.0008 & 0.0197 $\pm$ 0.0015 & 0.0235 $\pm$ 0.0010 \\
+hours-per-week & 0.0109 $\pm$ 0.0019 & 0.0162 $\pm$ 0.0016 & 0.0173 $\pm$ 0.0022 & 0.0162 $\pm$ 0.0022 & 0.0177 $\pm$ 0.0022 \\
+workclass & 0.0037 $\pm$ 0.0012 & 0.0031 $\pm$ 0.0016 & 0.0065 $\pm$ 0.0008 & 0.0023 $\pm$ 0.0007 & 0.0051 $\pm$ 0.0014 \\
+marital-status & 0.1227 $\pm$ 0.0043 & 0.1127 $\pm$ 0.0036 & 0.0695 $\pm$ 0.0038 & 0.1476 $\pm$ 0.0032 & 0.0896 $\pm$ 0.0033 \\
+occupation & 0.0341 $\pm$ 0.0025 & 0.0214 $\pm$ 0.0018 & 0.0346 $\pm$ 0.0021 & 0.0270 $\pm$ 0.0025 & 0.0383 $\pm$ 0.0038 \\
+relationship & 0.0063 $\pm$ 0.0019 & 0.0050 $\pm$ 0.0005 & 0.0347 $\pm$ 0.0024 & 0.0167 $\pm$ 0.0018 & 0.0117 $\pm$ 0.0019 \\
+race & $-$0.0005 $\pm$ 0.0011 & 0.0004 $\pm$ 0.0010 & 0.0003 $\pm$ 0.0009 & $-$0.0002 $\pm$ 0.0009 & 0.0003 $\pm$ 0.0009 \\
+sex & 0.0142 $\pm$ 0.0017 & 0.0004 $\pm$ 0.0004 & 0.0042 $\pm$ 0.0012 & 0.0115 $\pm$ 0.0012 & 0.0146 $\pm$ 0.0019 \\
+native-country & 0.0022 $\pm$ 0.0009 & $-$0.0001 $\pm$ 0.0003 & 0.0004 $\pm$ 0.0005 & 0.0009 $\pm$ 0.0006 & 0.0023 $\pm$ 0.0012 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

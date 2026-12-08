@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Consistency of the stored out-of-fold predictions with the tuning CV scores. Source: \texttt{q4\_\allowbreak{}prediction\_\allowbreak{}checks.csv}.}
+\label{tab:q4-checks}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & CV F1 (tuning) & OOF fold mean & $|\Delta|$ & OOF pooled & OOF rows & Val rows \\
+\midrule
+Logistic Regression & 0.7815 & 0.7815 & 0.0e+00 & 0.7815 & 29{,}304 & 9{,}769 \\
+Decision Tree & 0.7957 & 0.7957 & 0.0e+00 & 0.7958 & 29{,}304 & 9{,}769 \\
+Random Forest & 0.7992 & 0.7992 & 0.0e+00 & 0.7993 & 29{,}304 & 9{,}769 \\
+AdaBoost & 0.7975 & 0.7975 & 0.0e+00 & 0.7976 & 29{,}304 & 9{,}769 \\
+Gradient Boosting & 0.8119 & 0.8119 & 0.0e+00 & 0.8119 & 29{,}304 & 9{,}769 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

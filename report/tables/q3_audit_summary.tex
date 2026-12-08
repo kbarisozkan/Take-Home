@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{California Housing audit: size, duplicates, missing values, target distribution and capped values. Source: \texttt{q3\_\allowbreak{}audit.csv}.}
+\label{tab:q3-audit}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llllr}
+\toprule
+Scope & Section & Variable & Metric & Value \\
+\midrule
+full & dataset & - & n\_\allowbreak{}rows & 20{,}640 \\
+full & dataset & - & n\_\allowbreak{}features & 8 \\
+full & dataset & - & target & MedHouseVal (100k USD) \\
+full & duplicates & features & n\_\allowbreak{}duplicate\_\allowbreak{}rows & 0.0000 \\
+full & duplicates & features+target & n\_\allowbreak{}duplicate\_\allowbreak{}rows & 0.0000 \\
+full & duplicates & Latitude+Longitude & n\_\allowbreak{}rows\_\allowbreak{}sharing\_\allowbreak{}coordinates & 12{,}403 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & min & 0.1500 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & q01 & 0.5080 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & q25 & 1.1960 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & median & 1.7970 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & mean & 2.0694 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & q75 & 2.6463 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & q99 & 5.0000 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & max & 5.0000 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & std & 1.1545 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & skewness & 0.9810 \\
+train & target\_\allowbreak{}distribution & MedHouseVal & kurtosis & 0.3310 \\
+train & target\_\allowbreak{}cap & MedHouseVal & cap\_\allowbreak{}value & 5.0000 \\
+train & target\_\allowbreak{}cap & MedHouseVal & n\_\allowbreak{}at\_\allowbreak{}cap & 605 \\
+train & target\_\allowbreak{}cap & MedHouseVal & pct\_\allowbreak{}at\_\allowbreak{}cap & 4.8853 \\
+train & target\_\allowbreak{}cap & MedHouseVal & next\_\allowbreak{}largest\_\allowbreak{}value & 4.9910 \\
+val & target\_\allowbreak{}cap & MedHouseVal & n\_\allowbreak{}at\_\allowbreak{}cap & 204 \\
+train & feature\_\allowbreak{}cap & HouseAge & n\_\allowbreak{}eq\_\allowbreak{}max\_\allowbreak{}52 & 763 \\
+train & feature\_\allowbreak{}cap & MedInc & n\_\allowbreak{}eq\_\allowbreak{}max\_\allowbreak{}15.0001 & 34 \\
+\midrule
+full & missing & all 9 columns & n\_\allowbreak{}missing (sum) & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,3 @@
+model,learning_rate,n_estimators,fold,max_abs_proba_diff,identical_predictions_at_0.5
+adaboost,0.5,100,0,0.0,True
+gboost,0.05,100,0,0.0,True

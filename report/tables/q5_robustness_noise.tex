@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q5b validation macro-F1 (mean $\pm$ SD over 5 seeds) under Gaussian noise: noise SD in units of the training SD. Source: \texttt{q5\_\allowbreak{}robustness\_\allowbreak{}summary.csv}, \texttt{q5\_\allowbreak{}robustness\_\allowbreak{}mcar\_\allowbreak{}mean.csv}.}
+\label{tab:q5-noise}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & 0 & 0.1 & 0.25 & 0.5 & 1 \\
+\midrule
+AdaBoost & 0.8055 $\pm$ 0.0000 & 0.7647 $\pm$ 0.0029 & 0.7505 $\pm$ 0.0022 & 0.7255 $\pm$ 0.0057 & 0.6643 $\pm$ 0.0034 \\
+Dummy (most frequent) & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 & 0.4321 $\pm$ 0.0000 \\
+Random Forest & 0.8046 $\pm$ 0.0000 & 0.7969 $\pm$ 0.0015 & 0.7805 $\pm$ 0.0029 & 0.7427 $\pm$ 0.0042 & 0.6505 $\pm$ 0.0048 \\
+Gradient Boosting & 0.8211 $\pm$ 0.0000 & 0.7538 $\pm$ 0.0020 & 0.7260 $\pm$ 0.0023 & 0.6934 $\pm$ 0.0069 & 0.6387 $\pm$ 0.0042 \\
+k-NN & 0.7804 $\pm$ 0.0000 & 0.7789 $\pm$ 0.0011 & 0.7790 $\pm$ 0.0021 & 0.7711 $\pm$ 0.0021 & 0.7397 $\pm$ 0.0023 \\
+Logistic Regression & 0.7835 $\pm$ 0.0000 & 0.7828 $\pm$ 0.0015 & 0.7732 $\pm$ 0.0040 & 0.7486 $\pm$ 0.0065 & 0.6892 $\pm$ 0.0015 \\
+Naive Bayes & 0.7510 $\pm$ 0.0000 & 0.7578 $\pm$ 0.0012 & 0.7553 $\pm$ 0.0005 & 0.7409 $\pm$ 0.0027 & 0.7147 $\pm$ 0.0022 \\
+Decision Tree & 0.7999 $\pm$ 0.0000 & 0.7871 $\pm$ 0.0015 & 0.7675 $\pm$ 0.0030 & 0.7316 $\pm$ 0.0042 & 0.6589 $\pm$ 0.0044 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

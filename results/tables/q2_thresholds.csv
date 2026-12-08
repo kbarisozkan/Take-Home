@@ -1,0 +1,4 @@
+model,threshold_source,selected_threshold,oof_macro_f1_at_selected,oof_macro_f1_at_0.5
+logreg,"OOF probabilities, training partition",0.35,0.7897096598010014,0.7814993557720564
+naive_bayes,"OOF probabilities, training partition",0.88,0.7716822332259424,0.7464731630800466
+knn,"OOF probabilities, training partition",0.38,0.783569001836435,0.7762939792881294

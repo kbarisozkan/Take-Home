@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Grid-edge check of the selected Q4 hyperparameters. Edge: selected value on the grid edge; Nat.: natural boundary; Gain: CV macro-F1 gain over the last quarter of boosting stages (plateau tolerance \PlateauTol); Ext.: grid extension needed. Source: \texttt{q4\_\allowbreak{}grid\_\allowbreak{}edges.csv}.}
+\label{tab:q4-grid-edges}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X lcccc}
+\toprule
+Model & Parameter & Grid & Best & Edge & Nat. & Gain & Ext. \\
+\midrule
+Decision Tree & criterion & ["gini", "entropy"] & "gini" & no & no & -- & no \\
+Decision Tree & max\_\allowbreak{}depth & [4, 6, 8, 10, 12, 16, null] & None & yes & yes & -- & no \\
+Decision Tree & min\_\allowbreak{}samples\_\allowbreak{}leaf & [1, 5, 20, 50, 100] & 1 & yes & yes & -- & no \\
+Decision Tree & ccp\_\allowbreak{}alpha & [0.0, 0.0001, 0.0003, 0.001] & 0.0001 & no & no & -- & no \\
+Random Forest & max\_\allowbreak{}depth & [12, 20, null] & None & yes & yes & -- & no \\
+Random Forest & max\_\allowbreak{}features & ["sqrt", 0.2, 0.4] & 0.2 & no & no & -- & no \\
+Random Forest & min\_\allowbreak{}samples\_\allowbreak{}leaf & [1, 5, 10, 20] & 5 & no & no & -- & no \\
+AdaBoost & learning\_\allowbreak{}rate & [0.5, 1.0, 1.5, 2.0] & 1.5 & no & no & -- & no \\
+AdaBoost & n\_\allowbreak{}estimators & [50, 100, 200, 400, 800, 1600, 3200] & 3200 & yes & no & 0.00035 & no \\
+Gradient Boosting & learning\_\allowbreak{}rate & [0.05, 0.1, 0.2, 0.5] & 0.1 & no & no & -- & no \\
+Gradient Boosting & n\_\allowbreak{}estimators & [50, 100, 200, 400, 800, 1600] & 800 & no & no & -- & no \\
+\bottomrule
+\end{tabularx}
+\end{table}

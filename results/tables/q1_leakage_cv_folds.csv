@@ -1,0 +1,26 @@
+method_id,label,leakage_type,description,fold,roc_auc,average_precision,accuracy,f1_macro
+V1,VALID,none,preprocessing + SelectKBest fitted in each training fold,0,0.894244356210351,0.7376719035650458,0.8382528578740829,0.7585784556537771
+V1,VALID,none,preprocessing + SelectKBest fitted in each training fold,1,0.9036412391955071,0.7586070212157489,0.8483193994198942,0.7728714147860392
+V1,VALID,none,preprocessing + SelectKBest fitted in each training fold,2,0.9019673301748472,0.751953027423096,0.8454188704999147,0.7712731424767114
+V1,VALID,none,preprocessing + SelectKBest fitted in each training fold,3,0.9069875508636462,0.7706078715513064,0.8558266507421942,0.7864888528362624
+V1,VALID,none,preprocessing + SelectKBest fitted in each training fold,4,0.8989413156491816,0.7467365830706459,0.8465870307167236,0.7719122806949182
+A,INVALID – demonstration only,global preprocessing/selection,scaling + encoding + SelectKBest fitted on all CV rows before CV,0,0.894252670125895,0.7376530186138124,0.838423477222317,0.7589036531934574
+A,INVALID – demonstration only,global preprocessing/selection,scaling + encoding + SelectKBest fitted on all CV rows before CV,1,0.9035718499773127,0.7585045743075562,0.8483193994198942,0.7730050760337711
+A,INVALID – demonstration only,global preprocessing/selection,scaling + encoding + SelectKBest fitted on all CV rows before CV,2,0.9019692497086307,0.7519795788390756,0.8455894898481487,0.7714598904557902
+A,INVALID – demonstration only,global preprocessing/selection,scaling + encoding + SelectKBest fitted on all CV rows before CV,3,0.9069798727285117,0.7705785585099976,0.8551441733492579,0.785601598891675
+A,INVALID – demonstration only,global preprocessing/selection,scaling + encoding + SelectKBest fitted on all CV rows before CV,4,0.8989689951354503,0.7467025551900198,0.8467576791808874,0.7720998147965612
+V2,VALID,none,V1 + in-fold TargetEncoder of key (age×occupation×hours-per-week),0,0.8956644369384709,0.7414820641264124,0.8373997611329125,0.7583633035908459
+V2,VALID,none,V1 + in-fold TargetEncoder of key (age×occupation×hours-per-week),1,0.9052625326680922,0.7618287469662742,0.8483193994198942,0.7739341209757242
+V2,VALID,none,V1 + in-fold TargetEncoder of key (age×occupation×hours-per-week),2,0.9033279597051467,0.7568755469373641,0.8476369220269578,0.7746198771230826
+V2,VALID,none,V1 + in-fold TargetEncoder of key (age×occupation×hours-per-week),3,0.9085151798331221,0.7733478785293385,0.8553147926974919,0.7855454633634787
+V2,VALID,none,V1 + in-fold TargetEncoder of key (age×occupation×hours-per-week),4,0.8999876962283581,0.7487435184323434,0.8484641638225257,0.7750294675911835
+B,INVALID – demonstration only,target-derived feature,V1 + target mean of key (age×occupation×hours-per-week) computed on all CV rows,0,0.9469154094267651,0.8657122110564279,0.8892680429960758,0.8413106746560299
+B,INVALID – demonstration only,target-derived feature,V1 + target mean of key (age×occupation×hours-per-week) computed on all CV rows,1,0.9506932046850832,0.8677167372293687,0.8926804299607576,0.8469395436006544
+B,INVALID – demonstration only,target-derived feature,V1 + target mean of key (age×occupation×hours-per-week) computed on all CV rows,2,0.9508112269691938,0.8736579159311,0.891656713871353,0.8457255451049255
+B,INVALID – demonstration only,target-derived feature,V1 + target mean of key (age×occupation×hours-per-week) computed on all CV rows,3,0.9515451287191367,0.8733816899053556,0.895410339532503,0.8523171775130185
+B,INVALID – demonstration only,target-derived feature,V1 + target mean of key (age×occupation×hours-per-week) computed on all CV rows,4,0.950132525540326,0.8648347051218679,0.8921501706484641,0.8469730115317309
+C,INVALID – demonstration only,target-derived feature,V1 + label proxy (target with 20% labels flipped),0,0.9438554088575817,0.8587565484419956,0.8952397201842689,0.8536281421522498
+C,INVALID – demonstration only,target-derived feature,V1 + label proxy (target with 20% labels flipped),1,0.9470396385109521,0.8613162228236145,0.901040778024228,0.8612384684464038
+C,INVALID – demonstration only,target-derived feature,V1 + label proxy (target with 20% labels flipped),2,0.9497526840680937,0.8633085425043842,0.9003583006312916,0.8622408239541195
+C,INVALID – demonstration only,target-derived feature,V1 + label proxy (target with 20% labels flipped),3,0.9463483109222433,0.865726985222499,0.8998464425865893,0.8590205422518518
+C,INVALID – demonstration only,target-derived feature,V1 + label proxy (target with 20% labels flipped),4,0.9450904591210787,0.8561995281286764,0.8962457337883959,0.8555637985203203

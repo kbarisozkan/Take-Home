@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2e validation error summary of the selected Q2 model. Source: \texttt{q2\_\allowbreak{}error\_\allowbreak{}summary.csv}.}
+\label{tab:q2-error-summary}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lr}
+\toprule
+Item & Value \\
+\midrule
+Model & Logistic Regression \\
+Threshold & 0.50 \\
+Validation rows & 9{,}769 \\
+Misclassified & 1{,}441 \\
+False positives & 511 \\
+False negatives & 930 \\
+FPR & 0.0688 \\
+FNR & 0.3979 \\
+Errors with $|P - 0.5| \leq 0.1$ & 425 \\
+Errors with $|P - 0.5| > 0.4$ & 122 \\
+FN with capital-gain $=$ 99999 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

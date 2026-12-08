@@ -1,0 +1,8 @@
+model,label,wins,win_rate,mean_rank,n_weight_sets,alpha,seed
+tree,Decision Tree,9932,0.9932,1.0076,10000,1.0,42
+knn,k-NN,34,0.0034,3.6911,10000,1.0,42
+gboost,Gradient Boosting,27,0.0027,4.8401,10000,1.0,42
+logreg,Logistic Regression,4,0.0004,2.6526,10000,1.0,42
+naive_bayes,Naive Bayes,3,0.0003,3.7979,10000,1.0,42
+forest,Random Forest,0,0.0,5.2316,10000,1.0,42
+adaboost,AdaBoost,0,0.0,6.7791,10000,1.0,42

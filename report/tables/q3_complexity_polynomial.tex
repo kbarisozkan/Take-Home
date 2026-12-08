@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Polynomial-degree complexity study (RMSE in \QThreeUnit). Source: \texttt{q3\_\allowbreak{}complexity\_\allowbreak{}polynomial.csv}.}
+\label{tab:q3-poly}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Degree & Features & Train-fold RMSE & CV RMSE & CV median & CV max & Val RMSE \\
+\midrule
+OLS & 1 & 8 & 0.7180 & 0.7196 $\pm$ 0.0133 & 0.7238 & 0.7370 & 0.7267 \\
+OLS & 2 & 44 & 0.6419 & 1.6567 $\pm$ 1.1487 & 0.7849 & 3.1901 & 0.6709 \\
+OLS & 3 & 164 & 0.5777 & 60.8414 $\pm$ 89.6141 & 12.3351 & 236.1176 & 0.8682 \\
+OLS & 4 & 494 & 0.5476 & 154.6795 $\pm$ 198.3643 & 88.7862 & 542.4826 & 4.0488 \\
+Ridge(alpha=1) & 1 & 8 & 0.7180 & 0.7196 $\pm$ 0.0133 & 0.7238 & 0.7370 & 0.7267 \\
+Ridge(alpha=1) & 2 & 44 & 0.6595 & 0.6822 $\pm$ 0.0279 & 0.6715 & 0.7336 & 0.7067 \\
+Ridge(alpha=1) & 3 & 164 & 0.6140 & 1.0597 $\pm$ 0.4071 & 0.9068 & 1.8085 & 0.6661 \\
+Ridge(alpha=1) & 4 & 494 & 0.5960 & 2.5900 $\pm$ 1.8979 & 1.7609 & 5.6571 & 0.7768 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

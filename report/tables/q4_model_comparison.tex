@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q4e comparison (threshold 0.5). Training time: refit of a clone on the full training partition with one core; inference time: median of 3 \texttt{predict\_proba} calls on the validation partition. Source: \texttt{q4\_\allowbreak{}model\_\allowbreak{}comparison.csv}.}
+\label{tab:q4-comparison}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & CV macro-F1 & OOF F1 & Val acc. & Val F1 & Val ROC-AUC & Val PR-AUC & Train (s) & Infer. (s) \\
+\midrule
+Logistic Regression (Q2) & 0.7815 $\pm$ 0.0064 & 0.7815 & 0.8525 & 0.7835 & 0.9079 & 0.7705 & 0.588 & 0.037 \\
+Decision Tree & 0.7957 $\pm$ 0.0083 & 0.7958 & 0.8651 & 0.7999 & 0.9103 & 0.7822 & 0.525 & 0.033 \\
+Random Forest & 0.7992 $\pm$ 0.0068 & 0.7993 & 0.8678 & 0.8046 & 0.9213 & 0.8136 & 10.198 & 0.372 \\
+AdaBoost & 0.7975 $\pm$ 0.0041 & 0.7976 & 0.8681 & 0.8055 & 0.9245 & 0.8183 & 198.224 & 11.565 \\
+Gradient Boosting & 0.8119 $\pm$ 0.0058 & 0.8119 & 0.8769 & 0.8211 & 0.9315 & 0.8347 & 107.350 & 0.128 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

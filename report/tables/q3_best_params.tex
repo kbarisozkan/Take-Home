@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q3 selected hyperparameters (lowest mean CV RMSE). Source: \texttt{q3\_\allowbreak{}metrics.csv}.}
+\label{tab:q3-best}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xrr}
+\toprule
+Model & Selected parameters & Candidates & Tuning time (s) \\
+\midrule
+Dummy (mean) & -- & 1 & 3.34 \\
+OLS & -- & 1 & 0.13 \\
+Ridge & alpha=3.1622776601683795 & 33 & 0.85 \\
+Lasso & alpha=0.001 & 31 & 1.02 \\
+Decision Tree & max\_\allowbreak{}depth=15, min\_\allowbreak{}samples\_\allowbreak{}leaf=10 & 48 & 5.44 \\
+Random Forest & max\_\allowbreak{}depth=None, max\_\allowbreak{}features=0.33, min\_\allowbreak{}samples\_\allowbreak{}leaf=1 & 36 & 383.71 \\
+\bottomrule
+\end{tabularx}
+\end{table}

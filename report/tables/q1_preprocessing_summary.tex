@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Output of the preprocessing pipelines fitted on the training partition. Source: \texttt{q1\_\allowbreak{}preprocessing\_\allowbreak{}summary.csv}.}
+\label{tab:q1-preprocessing-summary}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrr}
+\toprule
+Item & scaled (linear / distance-based) & unscaled (tree-based) \\
+\midrule
+Fitted on & train partition (29304 rows) & train partition (29304 rows) \\
+Input columns & 12 & 12 \\
+Numeric inputs & 5 & 5 \\
+Categorical inputs & 7 & 7 \\
+Output features & 91 & 91 \\
+One-hot features & 86 & 86 \\
+Train: max $|$mean$|$ of numeric outputs & 2.428e-15 & 1059 \\
+Train: mean SD of numeric outputs & 1 & 1554 \\
+Validation: max $|$mean$|$ of numeric outputs & 0.02397 & 1053 \\
+Validation cells with unseen category & 0 & 0 \\
+Any NaN after transform & False & False \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

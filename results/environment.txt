@@ -1,0 +1,16 @@
+generated_utc: 2026-12-07T10:24:58+00:00
+os: Windows-10-10.0.19045-SP0
+cpu: AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx
+logical_cpus: 8
+ram_gb: 6.9
+gpu: not used
+python: 3.14.7 (CPython)
+global_seed: 42
+packages:
+  numpy==2.5.5
+  pandas==3.1.2
+  scipy==1.18.1
+  scikit-learn==1.9.1
+  matplotlib==3.11.2
+  joblib==1.6.0
+  threadpoolctl==3.8.0

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Mean pairwise correlation of the trees' validation $P(>50K)$ and single-tree vs.\ ensemble validation macro-F1. Source: \texttt{q4\_\allowbreak{}forest\_\allowbreak{}tree\_\allowbreak{}correlation.csv}.}
+\label{tab:q4-tree-corr}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrr}
+\toprule
+max\_features & Features/split & Trees & Mean pairwise corr. & Single-tree val F1 & Ensemble val F1 & OOB F1 & Fit time (s) \\
+\midrule
+1 & 1 & 200 & 0.3847 & 0.5402 $\pm$ 0.0973 & 0.4642 & 0.4710 & 5.05 \\
+3 & 3 & 200 & 0.6618 & 0.6790 $\pm$ 0.0553 & 0.7320 & 0.7320 & 5.81 \\
+sqrt (9) & 9 & 200 & 0.8079 & 0.7644 $\pm$ 0.0134 & 0.7994 & 0.7912 & 8.51 \\
+18 & 18 & 200 & 0.8206 & 0.7757 $\pm$ 0.0059 & 0.8046 & 0.7972 & 11.56 \\
+36 & 36 & 200 & 0.8015 & 0.7737 $\pm$ 0.0047 & 0.8062 & 0.7974 & 18.30 \\
+64 & 64 & 200 & 0.7863 & 0.7706 $\pm$ 0.0046 & 0.8033 & 0.7957 & 30.38 \\
+None (91) & 91 & 200 & 0.7811 & 0.7693 $\pm$ 0.0044 & 0.8037 & 0.7960 & 39.91 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

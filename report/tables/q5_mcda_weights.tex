@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q5d criteria and base weights. Source: \texttt{q5\_\allowbreak{}mcda\_\allowbreak{}weights.csv}.}
+\label{tab:q5-weights}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrl}
+\toprule
+Criterion & Weight & Direction \\
+\midrule
+CV macro-F1 & 0.35 & higher is better \\
+MCAR mean macro-F1 (rates 0--0.5) & 0.20 & higher is better \\
+Interpretability (1--5) & 0.15 & higher is better \\
+Training time (log10 s, inverted) & 0.10 & lower is better (log10 s) \\
+Inference time (log10 s, inverted) & 0.10 & lower is better (log10 s) \\
+Implementation simplicity (1--5) & 0.10 & higher is better \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

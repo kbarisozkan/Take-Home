@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q5d min--max normalised criteria (1 = best among the 7 selectable candidates; times on log10 scale and inverted) and weighted score with the base weights. Source: \texttt{q5\_\allowbreak{}mcda\_\allowbreak{}normalized.csv}.}
+\label{tab:q5-normalized}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & CV F1 & MCAR F1 & Interp. & Train & Infer. & Impl. & Weighted score & Rank \\
+\midrule
+Decision Tree & 0.7531 & 1.0000 & 1.0000 & 0.8052 & 0.9996 & 1.0000 & 0.8941 & 1 \\
+Logistic Regression & 0.5357 & 0.0000 & 1.0000 & 0.8100 & 1.0000 & 1.0000 & 0.6185 & 2 \\
+Gradient Boosting & 1.0000 & 0.7593 & 0.0000 & 0.0968 & 0.7465 & 0.0000 & 0.5862 & 3 \\
+k-NN & 0.4559 & 0.8515 & 0.3333 & 1.0000 & 0.3243 & 0.5000 & 0.5623 & 4 \\
+Random Forest & 0.8071 & 0.2354 & 0.0000 & 0.4061 & 0.6073 & 0.5000 & 0.4809 & 5 \\
+Naive Bayes & 0.0000 & 0.5896 & 0.6667 & 0.9244 & 0.8510 & 0.5000 & 0.4455 & 6 \\
+AdaBoost & 0.7809 & 0.6380 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.4009 & 7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "selection_metric": "mean CV macro-F1",
+  "best_params": {
+    "dummy": {},
+    "logreg": {
+      "C": 1.0,
+      "class_weight": null
+    },
+    "naive_bayes": {
+      "representation": "bernoulli",
+      "alpha": 0.1,
+      "n_bins": 30
+    },
+    "knn": {
+      "n_neighbors": 31,
+      "p": 2,
+      "weights": "uniform"
+    }
+  }
+}

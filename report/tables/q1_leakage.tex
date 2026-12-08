@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Controlled leakage demonstration: 5-fold CV on the training partition (29{,}304 rows, identical folds for all procedures); mean $\pm$ SD over folds; $\Delta$ = difference of the fold means to the valid reference procedure (Ref.). Procedures labelled INVALID are used only for this demonstration. Source: \texttt{q1\_\allowbreak{}leakage\_\allowbreak{}cv\_\allowbreak{}summary.csv}.}
+\label{tab:q1-leakage}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}Xrrrrrc}
+\toprule
+ID & Label & Procedure & ROC-AUC & Macro-F1 & Accuracy & $\Delta$AUC & $\Delta$F1 & Ref. \\
+\midrule
+V1 & VALID & preprocessing + SelectKBest fitted in each training fold & 0.9012 $\pm$ 0.0048 & 0.7722 $\pm$ 0.0099 & 0.8469 & 0.0000 & 0.0000 & V1 \\
+A & INVALID -- demonstration only & scaling + encoding + SelectKBest fitted on all CV rows before CV & 0.9011 $\pm$ 0.0048 & 0.7722 $\pm$ 0.0095 & 0.8468 & $-$0.0000 & $-$0.0000 & V1 \\
+V2 & VALID & V1 + in-fold TargetEncoder of key (age$\times$\allowbreak{}occupation$\times$\allowbreak{}hours-per-week) & 0.9026 $\pm$ 0.0049 & 0.7735 $\pm$ 0.0097 & 0.8474 & 0.0000 & 0.0000 & V2 \\
+B & INVALID -- demonstration only & V1 + target mean of key (age$\times$\allowbreak{}occupation$\times$\allowbreak{}hours-per-week) computed on all CV rows & 0.9500 $\pm$ 0.0018 & 0.8467 $\pm$ 0.0039 & 0.8922 & 0.0475 & 0.0732 & V2 \\
+C & INVALID -- demonstration only & V1 + label proxy (target with 20\% labels flipped) & 0.9464 $\pm$ 0.0022 & 0.8583 $\pm$ 0.0037 & 0.8985 & 0.0453 & 0.0861 & V1 \\
+\bottomrule
+\end{tabularx}
+\end{table}

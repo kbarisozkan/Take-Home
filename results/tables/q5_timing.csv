@@ -1,0 +1,9 @@
+model,label,train_time_s,val_inference_time_s,val_inference_ms_per_1k_rows,n_train,n_val,n_jobs,inference_repeats,cpu,logical_cpus
+dummy,Dummy (most frequent),0.11928080000143382,0.02616889999990235,2.678769577224112,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8
+logreg,Logistic Regression,0.4319519999990007,0.029556700003013248,3.0255604466182056,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8
+naive_bayes,Naive Bayes,0.18377300000065588,0.06968319999941741,7.133094482487195,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8
+knn,k-NN,0.10448530000212486,1.4447278000006918,147.88901627604585,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8
+tree,Decision Tree,0.4477693000008003,0.02962889999980689,3.032951172055163,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8
+forest,Random Forest,8.82222879999972,0.2833454999999958,29.004555225713567,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8
+adaboost,AdaBoost,183.09722580000016,9.34074789999795,956.1621353258215,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8
+gboost,Gradient Boosting,88.8806657999994,0.12714729999788688,13.015385402588482,29304,9769,1,3,"AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",8

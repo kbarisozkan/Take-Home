@@ -1,0 +1,6 @@
+{
+  "selected_model": "logreg",
+  "rule": "highest mean CV macro-F1 on training partition (non-dummy); threshold 0.5",
+  "threshold": 0.5,
+  "model_file": "results/models/q2_logreg.joblib"
+}

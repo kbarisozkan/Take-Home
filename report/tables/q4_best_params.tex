@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q4 tuning results (mean $\pm$ SD over the \CVFolds{} fixed folds, threshold 0.5). Source: \texttt{q4\_\allowbreak{}best\_\allowbreak{}params.csv}.}
+\label{tab:q4-best}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xrrrr}
+\toprule
+Model & Selected parameters & Cand. & CV macro-F1 & CV accuracy & Tuning time (s) \\
+\midrule
+Decision Tree & ccp\_\allowbreak{}alpha=0.0001, criterion=gini, max\_\allowbreak{}depth=None, min\_\allowbreak{}samples\_\allowbreak{}leaf=1 & 280 & 0.7957 $\pm$ 0.0083 & 0.8592 $\pm$ 0.0049 & 234.4 \\
+Random Forest & max\_\allowbreak{}depth=None, max\_\allowbreak{}features=0.2, min\_\allowbreak{}samples\_\allowbreak{}leaf=5 & 36 & 0.7992 $\pm$ 0.0068 & 0.8644 $\pm$ 0.0040 & 769.1 \\
+AdaBoost & learning\_\allowbreak{}rate=1.5, n\_\allowbreak{}estimators=3200 & 28 & 0.7975 $\pm$ 0.0041 & 0.8632 $\pm$ 0.0021 & 1837.1 \\
+Gradient Boosting & learning\_\allowbreak{}rate=0.1, n\_\allowbreak{}estimators=800 & 24 & 0.8119 $\pm$ 0.0058 & 0.8710 $\pm$ 0.0031 & 1288.7 \\
+\bottomrule
+\end{tabularx}
+\end{table}

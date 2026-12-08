@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Preprocessing steps of the shared \texttt{ColumnTransformer}. Source: \texttt{q1\_\allowbreak{}preprocessing\_\allowbreak{}steps.csv}.}
+\label{tab:q1-preprocessing}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{1.9cm}}
+\toprule
+Group & Columns & Variant & Steps & Fitted on \\
+\midrule
+numeric & age, education-num, capital-gain, capital-loss, hours-per-week & scaled & SimpleImputer(median) -> StandardScaler & training rows of the current fit \\
+numeric & age, education-num, capital-gain, capital-loss, hours-per-week & unscaled & SimpleImputer(median) & training rows of the current fit \\
+categorical & workclass, marital-status, occupation, relationship, race, sex, native-country & scaled and unscaled & SimpleImputer(constant='Missing') -> OneHotEncoder(handle\_\allowbreak{}unknown='ignore') & training rows of the current fit \\
+dropped & fnlwgt, education & all & not used as model input & - \\
+\bottomrule
+\end{tabularx}
+\end{table}

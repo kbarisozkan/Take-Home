@@ -1,0 +1,4 @@
+model,cv_macro_f1_mean,selected,rule
+logreg,0.7814974194336581,True,highest mean CV macro-F1 on training partition (non-dummy); threshold 0.5
+naive_bayes,0.746461809494078,False,highest mean CV macro-F1 on training partition (non-dummy); threshold 0.5
+knn,0.7762758734907873,False,highest mean CV macro-F1 on training partition (non-dummy); threshold 0.5

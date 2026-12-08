@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Standardised coefficients of the frozen linear models. Source: \texttt{q3\_\allowbreak{}coefficients.csv}.}
+\label{tab:q3-coef}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+Feature & OLS & Ridge ($\alpha$=3.162) & Lasso ($\alpha$=0.001) \\
+\midrule
+MedInc & 0.8492 & 0.8491 & 0.8446 \\
+HouseAge & 0.1200 & 0.1203 & 0.1208 \\
+AveRooms & $-$0.2552 & $-$0.2547 & $-$0.2445 \\
+AveBedrms & 0.2974 & 0.2966 & 0.2866 \\
+Population & $-$0.0018 & $-$0.0016 & $-$0.0005 \\
+AveOccup & $-$0.0266 & $-$0.0266 & $-$0.0259 \\
+Latitude & $-$0.8982 & $-$0.8949 & $-$0.8867 \\
+Longitude & $-$0.8746 & $-$0.8712 & $-$0.8625 \\
+\midrule
+Zero coefficients & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Rank agreement of impurity and permutation importance. Source: \texttt{q4\_\allowbreak{}importance\_\allowbreak{}rank\_\allowbreak{}agreement.csv}.}
+\label{tab:q4-rank}
+\begin{tabularx}{\linewidth}{lrr>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Model & Spearman $\rho$ & $p$ & Top-3 impurity & Top-3 permutation \\
+\midrule
+Decision Tree & 0.9720 & 1.29e-07 & marital-status, education-num, capital-gain & marital-status, capital-gain, education-num \\
+Random Forest & 0.9860 & 4.12e-09 & marital-status, capital-gain, education-num & marital-status, capital-gain, education-num \\
+AdaBoost & 0.7133 & 9.20e-03 & capital-gain, capital-loss, marital-status & marital-status, capital-gain, education-num \\
+Gradient Boosting & 0.9161 & 2.84e-05 & marital-status, capital-gain, education-num & marital-status, capital-gain, education-num \\
+\bottomrule
+\end{tabularx}
+\end{table}

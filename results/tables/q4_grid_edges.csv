@@ -1,0 +1,12 @@
+model,parameter,grid,best,categorical,at_grid_edge,natural_boundary,cv_gain_last_quarter_of_stages,plateau_below_tol,needs_extension
+tree,criterion,"[""gini"", ""entropy""]","""gini""",True,False,False,,False,False
+tree,max_depth,"[4, 6, 8, 10, 12, 16, null]",null,False,True,True,,False,False
+tree,min_samples_leaf,"[1, 5, 20, 50, 100]",1,False,True,True,,False,False
+tree,ccp_alpha,"[0.0, 0.0001, 0.0003, 0.001]",0.0001,False,False,False,,False,False
+forest,max_depth,"[12, 20, null]",null,False,True,True,,False,False
+forest,max_features,"[""sqrt"", 0.2, 0.4]",0.2,False,False,False,,False,False
+forest,min_samples_leaf,"[1, 5, 10, 20]",5,False,False,False,,False,False
+adaboost,learning_rate,"[0.5, 1.0, 1.5, 2.0]",1.5,False,False,False,,False,False
+adaboost,n_estimators,"[50, 100, 200, 400, 800, 1600, 3200]",3200,False,True,False,0.0003516445386191336,True,False
+gboost,learning_rate,"[0.05, 0.1, 0.2, 0.5]",0.1,False,False,False,,False,False
+gboost,n_estimators,"[50, 100, 200, 400, 800, 1600]",800,False,False,False,,False,False

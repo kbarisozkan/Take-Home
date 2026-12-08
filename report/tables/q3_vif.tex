@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Variance inflation factors on the training partition. Source: \texttt{q3\_\allowbreak{}vif\_\allowbreak{}train.csv}.}
+\label{tab:q3-vif}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrr}
+\toprule
+Feature & $R^2$ on other features & VIF \\
+\midrule
+Latitude & 0.8944 & 9.472 \\
+Longitude & 0.8901 & 9.095 \\
+AveRooms & 0.8526 & 6.786 \\
+AveBedrms & 0.8118 & 5.314 \\
+MedInc & 0.6226 & 2.650 \\
+HouseAge & 0.1960 & 1.244 \\
+Population & 0.1247 & 1.142 \\
+AveOccup & 0.0099 & 1.010 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

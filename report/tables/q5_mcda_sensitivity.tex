@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q5d weight sensitivity: each weight multiplied by 0.5 or 1.5 and all weights renormalised to sum 1; performance-only scenario. Columns CV F1 to Impl.\ are the weights; margin = score difference between winner and runner-up (LR = Logistic Regression; k-NN = k-NN; DT = Decision Tree; RF = Random Forest; GB = Gradient Boosting). Source: \texttt{q5\_\allowbreak{}mcda\_\allowbreak{}sensitivity.csv}.}
+\label{tab:q5-sensitivity}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrllr}
+\toprule
+Scenario & Changed & Factor & CV F1 & MCAR F1 & Interp. & Train & Infer. & Impl. & Winner & Runner-up & Margin \\
+\midrule
+base & -- & 1 & 0.350 & 0.200 & 0.150 & 0.100 & 0.100 & 0.100 & DT & LR & 0.2756 \\
+one-at-a-time & CV F1 & 0.5 & 0.212 & 0.242 & 0.182 & 0.121 & 0.121 & 0.121 & DT & LR & 0.2879 \\
+one-at-a-time & CV F1 & 1.5 & 0.447 & 0.170 & 0.128 & 0.085 & 0.085 & 0.085 & DT & GB & 0.2253 \\
+one-at-a-time & MCAR F1 & 0.5 & 0.389 & 0.111 & 0.167 & 0.111 & 0.111 & 0.111 & DT & LR & 0.1951 \\
+one-at-a-time & MCAR F1 & 1.5 & 0.318 & 0.273 & 0.136 & 0.091 & 0.091 & 0.091 & DT & GB & 0.3018 \\
+one-at-a-time & Interp. & 0.5 & 0.378 & 0.216 & 0.081 & 0.108 & 0.108 & 0.108 & DT & GB & 0.2518 \\
+one-at-a-time & Interp. & 1.5 & 0.326 & 0.186 & 0.209 & 0.093 & 0.093 & 0.093 & DT & LR & 0.2563 \\
+one-at-a-time & Train & 0.5 & 0.368 & 0.211 & 0.158 & 0.053 & 0.105 & 0.105 & DT & GB & 0.2868 \\
+one-at-a-time & Train & 1.5 & 0.333 & 0.190 & 0.143 & 0.143 & 0.095 & 0.095 & DT & LR & 0.2622 \\
+one-at-a-time & Infer. & 0.5 & 0.368 & 0.211 & 0.158 & 0.105 & 0.053 & 0.105 & DT & LR & 0.2901 \\
+one-at-a-time & Infer. & 1.5 & 0.333 & 0.190 & 0.143 & 0.095 & 0.143 & 0.095 & DT & LR & 0.2624 \\
+one-at-a-time & Impl. & 0.5 & 0.368 & 0.211 & 0.158 & 0.105 & 0.105 & 0.053 & DT & GB & 0.2715 \\
+one-at-a-time & Impl. & 1.5 & 0.333 & 0.190 & 0.143 & 0.095 & 0.095 & 0.143 & DT & LR & 0.2624 \\
+performance only & cv\_\allowbreak{}macro\_\allowbreak{}f1 = 1, others 0 & -- & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & GB & RF & 0.1929 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

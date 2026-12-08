@@ -1,0 +1,9 @@
+model_family,preprocessing_variant
+Dummy baseline,scaled (preprocessing has no effect on the prediction)
+Logistic Regression,scaled
+k-Nearest Neighbors,scaled
+Naive Bayes,GaussianNB: scaled; BernoulliNB: binned (build_binned_preprocessor); chosen in Q2
+Decision Tree,unscaled
+Random Forest,unscaled
+AdaBoost,unscaled
+Gradient Boosting,unscaled

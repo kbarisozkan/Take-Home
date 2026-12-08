@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "selection_metric": "mean CV macro-F1, threshold 0.5",
+  "best_params": {
+    "tree": {
+      "ccp_alpha": 0.0001,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    "forest": {
+      "max_depth": null,
+      "max_features": 0.2,
+      "min_samples_leaf": 5
+    },
+    "adaboost": {
+      "learning_rate": 1.5,
+      "n_estimators": 3200
+    },
+    "gboost": {
+      "learning_rate": 0.1,
+      "n_estimators": 800
+    }
+  }
+}

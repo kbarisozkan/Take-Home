@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Categorical variables of the Adult dataset (levels and level shares on the training partition). Source: \texttt{q1\_\allowbreak{}audit\_\allowbreak{}variables.csv}.}
+\label{tab:q1-audit-categorical}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcrrrlrrr}
+\toprule
+Variable & Used & Levels & Miss.\% full & Miss.\% train & Top level & Top \% & Levels $<$1\% & Levels $<$10 rows \\
+\midrule
+workclass & yes & 8 & 5.73 & 5.78 & Private & 69.24 & 2 & 1 \\
+education & no & 16 & 0.00 & 0.00 & HS-grad & 32.54 & 2 & 0 \\
+marital-status & yes & 7 & 0.00 & 0.00 & Married-civ-spouse & 45.58 & 1 & 0 \\
+occupation & yes & 14 & 5.75 & 5.80 & Prof-specialty & 12.78 & 2 & 1 \\
+relationship & yes & 6 & 0.00 & 0.00 & Husband & 40.30 & 0 & 0 \\
+race & yes & 5 & 0.00 & 0.00 & White & 85.62 & 2 & 0 \\
+sex & yes & 2 & 0.00 & 0.00 & Male & 66.94 & 0 & 0 \\
+native-country & yes & 41 & 1.75 & 1.68 & United-States & 89.78 & 39 & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

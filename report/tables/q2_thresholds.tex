@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q2d decision thresholds selected on training OOF probabilities. Source: \texttt{q2\_\allowbreak{}thresholds.csv}.}
+\label{tab:q2-thresholds}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrr}
+\toprule
+Model & Threshold source & Threshold & OOF macro-F1 (thr.) & OOF macro-F1 (0.5) \\
+\midrule
+Logistic Regression & OOF probabilities, training partition & 0.35 & 0.7897 & 0.7815 \\
+Naive Bayes & OOF probabilities, training partition & 0.88 & 0.7717 & 0.7465 \\
+k-NN & OOF probabilities, training partition & 0.38 & 0.7836 & 0.7763 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

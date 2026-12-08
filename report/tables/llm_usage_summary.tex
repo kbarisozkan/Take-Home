@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Summary of \texttt{LLM\_USAGE\_RECORD.md} grouped by part (generated from the file).}
+\label{tab:llm}
+\begin{tabularx}{\linewidth}{lrrl>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+Part & Entries & $n$ & Date & Steps & Scripts written or changed \\
+\midrule
+Setup & 1--3, 9 & 4 & 2026-12-07 & Setup & env\_\allowbreak{}info.py, config.py, data.py, run\_\allowbreak{}q1.py \\
+Q1 & 4--8 & 5 & 2026-12-07 & Q1b; Q1a; Q1c; Q1d; Q1e & q1\_\allowbreak{}split.py, q1\_\allowbreak{}audit.py, preprocessing.py, q1\_\allowbreak{}pipeline.py, q1\_\allowbreak{}leakage.py, q1\_\allowbreak{}protocol\_\allowbreak{}diagram.py \\
+Q2 & 10--15 & 6 & 2026-12-07 & Q2 setup; Q2a--b; Q2c; Q2d; Q2e; Q2 & cv.py, metrics.py, imbalance.py, preprocessing.py, q2\_\allowbreak{}common.py, q1\_\allowbreak{}leakage.py, q2\_\allowbreak{}tune.py, q2\_\allowbreak{}evaluate.py, q2\_\allowbreak{}imbalance.py, q2\_\allowbreak{}errors.py, run\_\allowbreak{}q2.py \\
+Q3 & 16--23 & 8 & 2026-12-07 & Q3 setup; Q3a; Q3b/d/e; Q3c; Q3d; Q3e; Q3 final; Q3 & config.py, q3\_\allowbreak{}data.py, q3\_\allowbreak{}audit.py, q3\_\allowbreak{}common.py, q3\_\allowbreak{}models.py, q3\_\allowbreak{}complexity.py, q3\_\allowbreak{}regularization.py, q3\_\allowbreak{}residuals.py, q3\_\allowbreak{}final\_\allowbreak{}test.py, run\_\allowbreak{}q3.py \\
+Q4 & 24--31 & 8 & 2026-12-07 & Q4 setup; Q4a/Q4d tuning; Q4b; Q4c; Q4 consistency; Q4d; Q4e; Q4 & metrics.py, q4\_\allowbreak{}common.py, q4\_\allowbreak{}tune.py, q4\_\allowbreak{}tree.py, q4\_\allowbreak{}forest.py, q4\_\allowbreak{}boosting.py, q4\_\allowbreak{}compare.py, run\_\allowbreak{}q4.py \\
+Q5 & 32--39 & 8 & 2026-12-07 & Q5 setup; Q5a; Q5b; Q5c; Q5d; Q5e freeze; Q5e test; Q5 & q5\_\allowbreak{}common.py, q5\_\allowbreak{}cv.py, q5\_\allowbreak{}robustness.py, q5\_\allowbreak{}bootstrap.py, q5\_\allowbreak{}timing.py, q5\_\allowbreak{}selection.py, q5\_\allowbreak{}final\_\allowbreak{}test.py, run\_\allowbreak{}q5.py \\
+Report & 40--43 & 4 & 2026-12-07, 2026-12-08 & Report; Report / submission & make\_\allowbreak{}report\_\allowbreak{}tables.py \\
+\bottomrule
+\end{tabularx}
+\end{table}

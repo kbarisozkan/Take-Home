@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Association between categorical variables (training partition). Source: \texttt{q4\_\allowbreak{}categorical\_\allowbreak{}association.csv}.}
+\label{tab:q4-cramer}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrr}
+\toprule
+Variable 1 & Variable 2 & Cram\'er's V & $n$ \\
+\midrule
+relationship & sex & 0.6447 & 29{,}304 \\
+relationship & marital-status & 0.4887 & 29{,}304 \\
+sex & marital-status & 0.4595 & 29{,}304 \\
+relationship & target (>50K) & 0.4567 & 29{,}304 \\
+sex & target (>50K) & 0.2169 & 29{,}304 \\
+marital-status & target (>50K) & 0.4518 & 29{,}304 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

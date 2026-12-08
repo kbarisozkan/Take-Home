@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Highly correlated predictor pairs (training partition) and their standardised coefficients. Source: \texttt{q3\_\allowbreak{}correlated\_\allowbreak{}pairs.csv}.}
+\label{tab:q3-pairs}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Pair & Feature & Pearson & Spearman & VIF & OLS & Ridge & Lasso \\
+\midrule
+AveRooms\textasciitilde{}AveBedrms & AveRooms & 0.7953 & 0.0837 & 6.786 & $-$0.2552 & $-$0.2547 & $-$0.2445 \\
+AveRooms\textasciitilde{}AveBedrms & AveBedrms & 0.7953 & 0.0837 & 5.314 & 0.2974 & 0.2966 & 0.2866 \\
+Latitude\textasciitilde{}Longitude & Latitude & $-$0.9249 & $-$0.8808 & 9.472 & $-$0.8982 & $-$0.8949 & $-$0.8867 \\
+Latitude\textasciitilde{}Longitude & Longitude & $-$0.9249 & $-$0.8808 & 9.095 & $-$0.8746 & $-$0.8712 & $-$0.8625 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

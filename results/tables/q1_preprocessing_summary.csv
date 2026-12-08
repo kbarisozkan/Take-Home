@@ -1,0 +1,3 @@
+variant,fitted_on,n_input_columns,n_numeric_inputs,n_categorical_inputs,n_output_features,n_onehot_features,train_numeric_max_abs_mean,train_numeric_mean_std,val_numeric_max_abs_mean,val_cells_with_unseen_category,any_nan_after_transform
+scaled (linear / distance-based),train partition (29304 rows),12,5,7,91,86,2.4276012995248636e-15,0.9999999999999718,0.02396678650883614,0,False
+unscaled (tree-based),train partition (29304 rows),12,5,7,91,86,1058.9734848484848,1554.3316006634632,1052.95444774286,0,False

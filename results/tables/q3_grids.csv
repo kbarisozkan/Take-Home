@@ -1,0 +1,14 @@
+model,parameter,values
+dummy,strategy,mean (fixed)
+ols,pipeline,StandardScaler -> LinearRegression (no hyperparameters)
+ridge,alpha,"[0.001, 0.001778, 0.003162, 0.005623, 0.01, 0.01778, 0.03162, 0.05623, 0.1, 0.1778, 0.3162, 0.5623, 1.0, 1.778, 3.162, 5.623, 10.0, 17.78, 31.62, 56.23, 100.0, 177.8, 316.2, 562.3, 1000.0, 1778.0, 3162.0, 5623.0, 10000.0, 17780.0, 31620.0, 56230.0, 100000.0]"
+ridge,pipeline,StandardScaler -> Ridge
+lasso,alpha,"[1e-05, 1.585e-05, 2.512e-05, 3.981e-05, 6.31e-05, 0.0001, 0.0001585, 0.0002512, 0.0003981, 0.000631, 0.001, 0.001585, 0.002512, 0.003981, 0.00631, 0.01, 0.01585, 0.02512, 0.03981, 0.0631, 0.1, 0.1585, 0.2512, 0.3981, 0.631, 1.0, 1.585, 2.512, 3.981, 6.31, 10.0]"
+lasso,pipeline,"StandardScaler -> Lasso(max_iter=100000, tol=1e-6)"
+tree,max_depth,"[4, 6, 8, 10, 12, 15, 20, null]"
+tree,min_samples_leaf,"[1, 5, 10, 20, 50, 100]"
+tree,fixed,"random_state=42, criterion=squared_error, no scaling"
+forest,max_depth,"[10, 20, null]"
+forest,max_features,"[0.2, 0.33, 0.5, 1.0]"
+forest,min_samples_leaf,"[1, 3, 10]"
+forest,fixed,"n_estimators=200, random_state=42, no scaling"

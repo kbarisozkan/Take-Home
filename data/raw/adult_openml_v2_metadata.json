@@ -1,0 +1,12 @@
+{
+  "source": "OpenML",
+  "name": "adult",
+  "openml_id": 1590,
+  "version": 2,
+  "url": "https://www.openml.org/d/1590",
+  "original_missing_marker": "'?' in UCI files; NaN in OpenML v2",
+  "n_rows": 48842,
+  "n_cols": 15,
+  "downloaded_utc": "2026-12-07T10:20:58+00:00",
+  "csv_sha256": "d273d956c28eba72241f69dcbb78e37e93862248503a1873fb44b9fc2a6ae00b"
+}

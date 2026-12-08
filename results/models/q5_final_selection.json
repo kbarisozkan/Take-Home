@@ -1,0 +1,149 @@
+{
+  "frozen_utc": "2026-12-07T15:51:23+00:00",
+  "seed": 42,
+  "threshold": 0.5,
+  "selection_rule": "highest weighted score with the base weights in the multi-criteria table (criteria min-max normalised over the 7 candidates, time criteria on log10 scale and inverted); ties broken by the higher CV macro-F1; decision threshold P(>50K) >= 0.5; Dummy is a reference only",
+  "weights": {
+    "cv_macro_f1": 0.35,
+    "mcar_mean_macro_f1": 0.2,
+    "interpretability": 0.15,
+    "train_time": 0.1,
+    "inference_time": 0.1,
+    "implementation": 0.1
+  },
+  "criteria_direction": {
+    "cv_macro_f1": "higher",
+    "mcar_mean_macro_f1": "higher",
+    "interpretability": "higher",
+    "train_time": "lower",
+    "inference_time": "lower",
+    "implementation": "higher"
+  },
+  "interpretability_scores": {
+    "logreg": 5,
+    "tree": 5,
+    "naive_bayes": 4,
+    "knn": 3,
+    "forest": 2,
+    "gboost": 2,
+    "adaboost": 2
+  },
+  "implementation_scores": {
+    "logreg": 5,
+    "tree": 5,
+    "naive_bayes": 4,
+    "knn": 4,
+    "forest": 4,
+    "gboost": 3,
+    "adaboost": 3
+  },
+  "weighted_scores": {
+    "tree": 0.8940622512079957,
+    "logreg": 0.6184987586554953,
+    "gboost": 0.5861785859003508,
+    "knn": 0.5622863817084675,
+    "forest": 0.4809037386156123,
+    "naive_bayes": 0.4454520691098607,
+    "adaboost": 0.4009161951445286
+  },
+  "selected_model": "tree",
+  "selected_label": "Decision Tree",
+  "candidates": {
+    "dummy": {
+      "label": "Dummy (most frequent)",
+      "file": "results/models/q2_dummy.joblib",
+      "sha256": "820b1ddaf82a4ecef9af549f916fb776fae4bf9f0e4310a74649b388a44d6f70",
+      "params": {},
+      "selectable": false
+    },
+    "logreg": {
+      "label": "Logistic Regression",
+      "file": "results/models/q2_logreg.joblib",
+      "sha256": "542b15f108c7f4b56930d255ad3479725c18272f18518936a3ba991d37ab9036",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "selectable": true
+    },
+    "naive_bayes": {
+      "label": "Naive Bayes",
+      "file": "results/models/q2_naive_bayes.joblib",
+      "sha256": "c3ca7bc4e954322749387efeea46fcb029de9d562d060ddbc690e80cecc15575",
+      "params": {
+        "representation": "bernoulli",
+        "alpha": 0.1,
+        "n_bins": 30
+      },
+      "selectable": true
+    },
+    "knn": {
+      "label": "k-NN",
+      "file": "results/models/q2_knn.joblib",
+      "sha256": "9591fa0744fff98daf41a739bf63b43a705b227e629f62c7eddf288c97294be1",
+      "params": {
+        "n_neighbors": 31,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "selectable": true
+    },
+    "tree": {
+      "label": "Decision Tree",
+      "file": "results/models/q4_tree.joblib",
+      "sha256": "ec0f8e9de30816c22a7971d662ca62547d600220d976e467b86ddc62f9f6f750",
+      "params": {
+        "ccp_alpha": 0.0001,
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "selectable": true
+    },
+    "forest": {
+      "label": "Random Forest",
+      "file": "results/models/q4_forest.joblib",
+      "sha256": "c517cb172c092258083d329c76001648b6e3e05ba521554c50a90168c8a72d27",
+      "params": {
+        "max_depth": null,
+        "max_features": 0.2,
+        "min_samples_leaf": 5
+      },
+      "selectable": true
+    },
+    "adaboost": {
+      "label": "AdaBoost",
+      "file": "results/models/q4_adaboost.joblib",
+      "sha256": "f88ef0670765772f2bab1b3a39ea93342c9f3cd598f09c2aa2544313d3fa9602",
+      "params": {
+        "learning_rate": 1.5,
+        "n_estimators": 3200
+      },
+      "selectable": true
+    },
+    "gboost": {
+      "label": "Gradient Boosting",
+      "file": "results/models/q4_gboost.joblib",
+      "sha256": "758fb5f2c53f273b4611194fb56030a9a4a2d18647c89449fb880b2a6d31ef90",
+      "params": {
+        "learning_rate": 0.1,
+        "n_estimators": 800
+      },
+      "selectable": true
+    }
+  },
+  "file_sha256": {
+    "data/raw/adult_openml_v2.csv": "d273d956c28eba72241f69dcbb78e37e93862248503a1873fb44b9fc2a6ae00b",
+    "data/splits.json": "88bd6c5a1a21a18c91d1ae35de84e21948d1532ba5e060d7b9480f38e719f5c2",
+    "data/cv_folds_train.json": "3eb74e4b96f8b7ec156e24332b358e138dddab3e3b225339a4d44ab969c1b0c0",
+    "results/predictions/q2_oof_train.csv": "11381b2e7aa8cd0bb49994efdcd7932b14b646d6a0283f0efb0358ec5043f148",
+    "results/predictions/q2_val_predictions.csv": "0be8e34dccaef0bd88e1166e220caab5eb3c39bae42241665cc3ebbe7f70c007",
+    "results/predictions/q4_oof_train.csv": "99610d2743d5cfcb3b673c34f47439d15672753f38513cb207c06c9495f9412f",
+    "results/predictions/q4_val_predictions.csv": "f3881cd3e75bcfa025351976a86f035ca2da82b8512ce1cb248b3f0a828d3c90",
+    "results/tables/q5_cv_summary.csv": "7df58a3795dfa398a4c417c103cfcdcb14a77249a0368477198d37fe4d547618",
+    "results/tables/q5_robustness_mcar_mean.csv": "a99b7d6d6d9a8f3abee86efa0d255be21d9f088f64fd56175b1abca499bcf221",
+    "results/tables/q5_timing.csv": "f53a33d2d50fcfd98c7d4e56aa3b701afa3a1182e1f9da7d66b220e891cb0fe5",
+    "results/tables/q5_mcda_normalized.csv": "c9b4244dc0bf50ac28a9c6a6b046c36ab2758f0d3268a0748552c7a53fb01653"
+  },
+  "note": "models are used exactly as frozen (trained on the training partition); the test set is evaluated once by src.q5_final_test; nothing is changed after the test"
+}

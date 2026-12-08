@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Joint permutation of relationship, sex, marital-status vs.\ single-column drops (validation macro-F1). Source: \texttt{q4\_\allowbreak{}grouped\_\allowbreak{}permutation.csv}.}
+\label{tab:q4-grouped}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Baseline val F1 & Joint drop & relationship & sex & marital-status & Sum of single \\
+\midrule
+Logistic Regression & 0.7835 & 0.1175 $\pm$ 0.0025 & 0.0063 & 0.0142 & 0.1227 & 0.1432 \\
+Decision Tree & 0.7999 & 0.1169 $\pm$ 0.0029 & 0.0050 & 0.0004 & 0.1127 & 0.1181 \\
+Random Forest & 0.8046 & 0.1137 $\pm$ 0.0027 & 0.0347 & 0.0042 & 0.0695 & 0.1084 \\
+AdaBoost & 0.8055 & 0.0923 $\pm$ 0.0023 & 0.0167 & 0.0115 & 0.1476 & 0.1759 \\
+Gradient Boosting & 0.8211 & 0.1035 $\pm$ 0.0021 & 0.0117 & 0.0146 & 0.0896 & 0.1160 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

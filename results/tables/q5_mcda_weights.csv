@@ -1,0 +1,7 @@
+criterion,weight,direction
+cv_macro_f1,0.35,higher is better
+mcar_mean_macro_f1,0.2,higher is better
+interpretability,0.15,higher is better
+train_time,0.1,lower is better (log10 s)
+inference_time,0.1,lower is better (log10 s)
+implementation,0.1,higher is better

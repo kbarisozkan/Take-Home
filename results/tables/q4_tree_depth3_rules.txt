@@ -1,0 +1,26 @@
+Depth-3 decision tree (criterion=gini, fitted on the training partition, unscaled preprocessing)
+weights = [n(<=50K), n(>50K)] of training rows in the node
+One-hot features: '<= 0.5' means the category is absent, '> 0.5' that it is present.
+
+|--- marital-status = Married-civ-spouse <= 0.500
+|   |--- capital-gain <= 7055.500
+|   |   |--- education-num <= 12.500
+|   |   |   |--- weights: [12278.000, 299.000] class: <=50K
+|   |   |--- education-num >  12.500
+|   |   |   |--- weights: [2641.000, 460.000] class: <=50K
+|   |--- capital-gain >  7055.500
+|   |   |--- age <= 20.500
+|   |   |   |--- weights: [4.000, 1.000] class: <=50K
+|   |   |--- age >  20.500
+|   |   |   |--- weights: [7.000, 256.000] class: >50K
+|--- marital-status = Married-civ-spouse >  0.500
+|   |--- education-num <= 11.500
+|   |   |--- capital-gain <= 5095.500
+|   |   |   |--- weights: [6010.000, 2490.000] class: <=50K
+|   |   |--- capital-gain >  5095.500
+|   |   |   |--- weights: [8.000, 407.000] class: >50K
+|   |--- education-num >  11.500
+|   |   |--- capital-gain <= 5095.500
+|   |   |   |--- weights: [1341.000, 2471.000] class: >50K
+|   |   |--- capital-gain >  5095.500
+|   |   |   |--- weights: [3.000, 628.000] class: >50K

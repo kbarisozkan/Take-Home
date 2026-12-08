@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Q3 regression results (MAE and RMSE in \QThreeUnit; CV mean $\pm$ SD over \CVFolds{} folds). Source: \texttt{q3\_\allowbreak{}metrics.csv}.}
+\label{tab:q3-metrics}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrc}
+\toprule
+Model & Train MAE & Train RMSE & CV RMSE & CV MAE & CV $R^2$ & Val MAE & Val RMSE & Val $R^2$ & Sel. \\
+\midrule
+Dummy (mean) & 0.9120 & 1.1545 & 1.1544 $\pm$ 0.0168 & 0.9121 $\pm$ 0.0110 & $-$0.0003 $\pm$ 0.0003 & 0.9142 & 1.1574 & $-$0.0000 & no \\
+OLS & 0.5266 & 0.7182 & 0.7196 $\pm$ 0.0133 & 0.5273 $\pm$ 0.0061 & 0.6111 $\pm$ 0.0127 & 0.5281 & 0.7267 & 0.6058 & no \\
+Ridge & 0.5266 & 0.7182 & 0.7196 $\pm$ 0.0133 & 0.5273 $\pm$ 0.0061 & 0.6111 $\pm$ 0.0127 & 0.5281 & 0.7267 & 0.6059 & no \\
+Lasso & 0.5266 & 0.7182 & 0.7196 $\pm$ 0.0133 & 0.5273 $\pm$ 0.0061 & 0.6112 $\pm$ 0.0129 & 0.5282 & 0.7265 & 0.6061 & no \\
+Decision Tree & 0.2822 & 0.4334 & 0.6057 $\pm$ 0.0150 & 0.4031 $\pm$ 0.0135 & 0.7244 $\pm$ 0.0128 & 0.3988 & 0.6044 & 0.7274 & no \\
+Random Forest & 0.1233 & 0.1853 & 0.5025 $\pm$ 0.0125 & 0.3391 $\pm$ 0.0052 & 0.8103 $\pm$ 0.0103 & 0.3391 & 0.4979 & 0.8150 & yes \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

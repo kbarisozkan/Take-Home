@@ -1,0 +1,7 @@
+fold,k,n_common_with_global,only_in_fold,only_in_global,jaccard_with_global
+0,20,20,,,1.0
+1,20,20,,,1.0
+2,20,20,,,1.0
+3,20,20,,,1.0
+4,20,20,,,1.0
+global,20,20,,age;capital-gain;capital-loss;education-num;hours-per-week;marital-status_Divorced;marital-status_Married-civ-spouse;marital-status_Never-married;occupation_Exec-managerial;occupation_Other-service;occupation_Prof-specialty;race_Black;relationship_Husband;relationship_Not-in-family;relationship_Own-child;relationship_Unmarried;relationship_Wife;sex_Female;sex_Male;workclass_Self-emp-inc,1.0

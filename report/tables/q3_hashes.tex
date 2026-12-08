@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Files hashed in the Q3 frozen configuration (verified by \texttt{src.q3\_final\_test}), the Q3 configuration hash recorded in the Q3 test log, and raw data hashes. Source: \texttt{q3\_\allowbreak{}final\_\allowbreak{}config.json}, \texttt{q3\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}log.json}, \texttt{adult\_\allowbreak{}openml\_\allowbreak{}v2\_\allowbreak{}metadata.json}, \texttt{california\_\allowbreak{}housing\_\allowbreak{}metadata.json}.}
+\label{tab:q3-hashes}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{ll}
+\toprule
+File & SHA-256 \\
+\midrule
+\texttt{data/splits\_\allowbreak{}q3.json} & \texttt{\scriptsize d20fd672320deb4e911a73aae2c392b07a67777ae6d20dd8217153c37a41c3b6} \\
+\texttt{results/models/q3\_\allowbreak{}dummy.joblib} & \texttt{\scriptsize b0a1febe0ca1ede72727f98488a434f3d3523ffc054275b4b6a08707b2d38d36} \\
+\texttt{results/models/q3\_\allowbreak{}ols.joblib} & \texttt{\scriptsize 5e96d0b23c54274397fafd301c13a2c0470f81a17c2273dcb7113cdf866a3578} \\
+\texttt{results/models/q3\_\allowbreak{}ridge.joblib} & \texttt{\scriptsize 7eb95fd365b961c27806c005e71dc61f5af5c7d5c174f091c2f13f3f5d50f860} \\
+\texttt{results/models/q3\_\allowbreak{}lasso.joblib} & \texttt{\scriptsize b38976edc7da7d2e176c30cb777a87d9383ef8e11a7d326787a2bec69d973b82} \\
+\texttt{results/models/q3\_\allowbreak{}tree.joblib} & \texttt{\scriptsize fdc347e7d6a57f658b0ec434fa3c98edfd23101d5772632a1d8c208ba89cd5ac} \\
+\texttt{results/models/q3\_\allowbreak{}forest.joblib} & \texttt{\scriptsize 8efd7718e22ddff9f12a0135452fac2fc8d511b377d91e3282b48e558050318c} \\
+\midrule
+\texttt{results/models/q3\_\allowbreak{}final\_\allowbreak{}config.json} (at test time) & \texttt{\scriptsize 69e67582078a0be748cadae416a2af895b0904d4decada330566a44e5cef7a98} \\
+\texttt{data/raw/adult\_\allowbreak{}openml\_\allowbreak{}v2.csv} & \texttt{\scriptsize d273d956c28eba72241f69dcbb78e37e93862248503a1873fb44b9fc2a6ae00b} \\
+\texttt{data/raw/california\_\allowbreak{}housing.csv} & \texttt{\scriptsize 7192af0bf33e94141194cfd91958c62d66262dc40c07cc2e6fbe0b2d02b0e1b3} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

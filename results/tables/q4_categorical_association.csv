@@ -1,0 +1,7 @@
+variable_1,variable_2,cramers_v_train,n
+relationship,sex,0.6447459676070916,29304
+relationship,marital-status,0.48873308623225753,29304
+sex,marital-status,0.4595043409513112,29304
+relationship,target (>50K),0.4567092572195705,29304
+sex,target (>50K),0.21694746367266726,29304
+marital-status,target (>50K),0.4518138612536402,29304

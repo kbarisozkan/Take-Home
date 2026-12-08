@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Misclassified validation examples of the selected Q2 model: for each error type the 5 rows with the largest $|P(>50K) - 0.5|$ (all 1{,}441 misclassified rows are listed in the source file). Source: \texttt{q2\_\allowbreak{}misclassified\_\allowbreak{}val.csv}.}
+\label{tab:q2-misclassified}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rlrrrllllrrr}
+\toprule
+Val. row & Type & $P(>50K)$ & Age & Edu. & Marital status & Occupation & Relationship & Sex & Hours & Cap. gain & Cap. loss \\
+\midrule
+2{,}082 & FN & 0.002 & 22 & 10 & Never-married & nan & Own-child & Male & 15 & 0 & 0 \\
+6{,}458 & FN & 0.004 & 24 & 9 & Separated & Other-service & Unmarried & Female & 50 & 0 & 0 \\
+7{,}551 & FN & 0.006 & 56 & 7 & Widowed & Other-service & Unmarried & Female & 65 & 0 & 0 \\
+6{,}922 & FN & 0.010 & 27 & 10 & Never-married & Protective-serv & Own-child & Female & 40 & 0 & 0 \\
+6{,}270 & FN & 0.010 & 46 & 13 & Divorced & Other-service & Unmarried & Female & 60 & 0 & 0 \\
+4{,}530 & FP & 0.999 & 27 & 1 & Married-civ-spouse & Farming-fishing & Other-relative & Male & 24 & 41{,}310 & 0 \\
+3{,}566 & FP & 0.972 & 62 & 15 & Married-civ-spouse & Prof-specialty & Husband & Male & 70 & 0 & 1{,}628 \\
+224 & FP & 0.959 & 44 & 16 & Married-civ-spouse & Prof-specialty & Husband & Male & 60 & 5{,}013 & 0 \\
+2{,}923 & FP & 0.954 & 32 & 16 & Married-civ-spouse & Prof-specialty & Husband & Male & 99 & 2{,}961 & 0 \\
+3{,}280 & FP & 0.953 & 17 & 6 & Never-married & nan & Own-child & Female & 32 & 34{,}095 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Best decision-tree configuration per split criterion (rank among all grid candidates). Source: \texttt{q4\_\allowbreak{}tree\_\allowbreak{}criterion.csv}.}
+\label{tab:q4-criterion}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Criterion & max\_depth & min\_samples\_leaf & ccp\_alpha & CV macro-F1 & CV accuracy & Rank \\
+\midrule
+gini & None & 1 & 0.0001 & 0.7957 $\pm$ 0.0083 & 0.8592 $\pm$ 0.0049 & 1 \\
+entropy & None & 1 & 0.0003 & 0.7904 $\pm$ 0.0117 & 0.8581 $\pm$ 0.0041 & 4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

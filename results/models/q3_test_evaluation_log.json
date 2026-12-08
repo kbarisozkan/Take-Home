@@ -1,0 +1,8 @@
+{
+  "evaluated_utc": "2026-12-07T11:35:44+00:00",
+  "n_test": 4128,
+  "final_config_sha256": "69e67582078a0be748cadae416a2af895b0904d4decada330566a44e5cef7a98",
+  "selected_model": "forest",
+  "selection_rule": "lowest mean CV RMSE on the training partition (validation not used)",
+  "note": "single evaluation of frozen models; no tuning or selection after this step"
+}

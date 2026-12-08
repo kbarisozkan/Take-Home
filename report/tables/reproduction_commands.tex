@@ -1,0 +1,62 @@
+{\scriptsize
+\begin{verbatim}
+python -m src.run_q1                # every Q1 step in the order below
+
+# or step by step
+python -m src.env_info              # results/environment.txt
+python -m src.data                  # download OpenML Adult v2 -> data/raw/
+python -m src.q1_split              # Q1b: data/splits.json + split tables/figure
+python -m src.q1_audit              # Q1a: dataset audit (needs splits.json)
+python -m src.q1_pipeline           # Q1c: fit preprocessing on train, record its output
+python -m src.q1_leakage            # Q1d: valid vs INVALID procedures, same CV folds
+python -m src.q1_protocol_diagram   # Q1e: protocol diagram
+
+python -m src.run_q2                # every Q2 step in the order below (~10 min, k-NN dominates)
+
+# or step by step
+python -m src.q2_tune               # Q2a-b: grid search, refit best models on train
+python -m src.q2_evaluate           # Q2c: validation metrics, OOF + validation predictions
+python -m src.q2_imbalance          # Q2d: class_weight / oversampling / OOF threshold
+python -m src.q2_errors             # Q2e: misclassified validation rows, FP/FN by group
+
+python -m src.run_q3                # every Q3 development step below (~10 min)
+
+# or step by step
+python -m src.q3_data               # download -> data/raw/, data/splits_q3.json, CV folds
+python -m src.q3_audit              # Q3a audit, correlation heatmap, VIF
+python -m src.q3_models             # Q3b/d/e tuning, train/CV/val metrics, freeze config
+python -m src.q3_complexity         # Q3c polynomial / depth complexity + learning curves
+python -m src.q3_regularization     # Q3d Ridge/Lasso CV, coefficient paths, sparsity
+python -m src.q3_residuals          # Q3e residual plots and tables
+
+python -m src.q3_final_test         # ONCE, after run_q3: frozen Q3 models on the locked test set
+
+python -m src.run_q4                # every Q4 step below (about 2 h on 4 cores; AdaBoost tuning dominates)
+
+# or step by step
+python -m src.q4_tune               # Q4a-d tuning of DT, RF, AdaBoost, GB (+ grid-edge table)
+python -m src.q4_tune --models forest gboost   # optional: re-tune only some models, merge tables
+python -m src.q4_tree               # Q4b gini vs entropy, depth-3 tree, rules, leaf table
+python -m src.q4_forest             # Q4c RF sweeps, OOB, tree correlation
+python -m src.q4_boosting           # Q4d staged train/validation curves
+python -m src.q4_compare            # Q4e comparison incl. Q2 LR, importance, stored predictions
+
+# with little free memory (< 2 GB) use fewer worker processes, e.g.
+python -m src.q4_boosting --n-jobs 2
+python -m src.q4_compare --n-jobs 2
+python -m src.q4_boosting --plot-only          # redraw the Q4d figure from the stored table
+
+python -m src.run_q5                # Q5a-d and freezing of the selection (~25 min, n_jobs <= 2); no test data
+python -m src.q5_final_test         # ONCE, after run_q5: all frozen Adult candidates on the locked test set
+
+# or step by step
+python -m src.q5_cv                 # Q5a fold-level CV scores from stored OOF predictions
+python -m src.q5_robustness         # Q5b MCAR and Gaussian-noise robustness on validation
+python -m src.q5_bootstrap          # Q5c paired bootstrap of macro-F1 differences
+python -m src.q5_timing             # Q5d input: single-core training / inference time (run alone)
+python -m src.q5_selection          # Q5d multi-criteria table + sensitivity, Q5e freeze JSON
+
+python -m src.make_report_tables    # report/tables/*.tex + number macros from results/ (reads no test data)
+cd report && latexmk -pdf main.tex  # compile report/main.pdf (MiKTeX or TeX Live with latexmk)
+\end{verbatim}
+}

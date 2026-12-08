@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Q2 search spaces (selection by mean CV macro-F1, \CVFolds{} folds). Source: \texttt{q2\_\allowbreak{}grids.csv}.}
+\label{tab:q2-grids}
+\begin{tabularx}{\linewidth}{llp{3.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+Model & Representation & Parameter & Values \\
+\midrule
+Dummy (most frequent) & - & strategy & most\_\allowbreak{}frequent (fixed, no tuning) \\
+Logistic Regression & - & C & [0.001, 0.01, 0.1, 1.0, 10.0, 100.0] \\
+Logistic Regression & - & class\_\allowbreak{}weight & [null, "balanced"] \\
+Logistic Regression & - & fixed & solver=lbfgs, L2, max\_\allowbreak{}iter=5000 \\
+Naive Bayes & gaussian & var\_\allowbreak{}smoothing & [1e-11, 1e-10, 1e-09, 1e-08, 1e-07, 1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0] \\
+Naive Bayes & gaussian & representation & scaled numeric + one-hot categorical \\
+Naive Bayes & bernoulli & n\_\allowbreak{}bins (KBinsDiscretizer, quantile) & [3, 5, 8, 12, 20, 30, 50] \\
+Naive Bayes & bernoulli & alpha & [0.01, 0.1, 0.5, 1.0, 2.0, 5.0] \\
+Naive Bayes & bernoulli & representation & binned numeric one-hot + one-hot categorical \\
+k-NN & - & n\_\allowbreak{}neighbors & [5, 11, 21, 31, 51, 75] \\
+k-NN & - & weights & ["uniform", "distance"] \\
+k-NN & - & p (Minkowski) & [1, 2] \\
+k-NN & - & fixed & StandardScaler on numeric inputs \\
+\bottomrule
+\end{tabularx}
+\end{table}
